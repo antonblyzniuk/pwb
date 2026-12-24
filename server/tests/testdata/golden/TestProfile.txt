@@ -1,0 +1,447 @@
+>>> PATCH /api/v1/user/my-info/ as owner
+    {"first_name": "Updated"}
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Updated",
+ "last_name": "Owner",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    {"last_name": "  New  "}
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Updated",
+ "last_name": "New",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    {}
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Updated",
+ "last_name": "New",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    {"first_name": ""}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"first_name":["This field may not be blank."]}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    {"first_name": null, "last_name": 5}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"first_name":["This field may not be null."]}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    {"email": "x@y.com", "plan": "owner", "is_staff": true}
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Updated",
+ "last_name": "New",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    {"profile_picture": null}
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Updated",
+ "last_name": "New",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    {"profile_picture": "text"}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"profile_picture":["The submitted data was not a file. Check the encoding type on the form."]}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    {"profile_picture": ""}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"profile_picture":["The submitted data was not a file. Check the encoding type on the form."]}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    []
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"non_field_errors":["Invalid data. Expected a dictionary, but got list."]}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    {"first_name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"first_name":["Ensure this field has no more than 150 characters."]}
+
+>>> PATCH /api/v1/user/my-info/ as nobody
+    {"first_name": "x"}
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> PUT /api/v1/user/my-info/ as owner
+    {}
+<<< 405
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"PUT\" not allowed."}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    first_name=Form
+    last_name=
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"last_name":["This field may not be blank."]}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    first_name=Form
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Form",
+ "last_name": "New",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    profile_picture=@me.png (image/png, 90 bytes)
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Form",
+ "last_name": "New",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": "http://res.cloudinary.com/democloud/image/upload/v1700000001/profile_pictures/file1.jpg",
+ "plan": "pro_plus"
+}
+
+    cloudinary got /v1_1/democloud/image/upload folder=profile_pictures transformation= type=upload api_key=1234567890 timestamp=now, signed; file "me.png" 90 bytes 3ff82734
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    first_name=Both
+    profile_picture=@me.jpg (image/jpeg, 597 bytes)
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Both",
+ "last_name": "New",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": "http://res.cloudinary.com/democloud/image/upload/v1700000002/profile_pictures/file2.jpg",
+ "plan": "pro_plus"
+}
+
+    cloudinary got /v1_1/democloud/image/upload folder=profile_pictures transformation= type=upload api_key=1234567890 timestamp=now, signed; file "me.jpg" 597 bytes 334182b1
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    profile_picture=@me.gif (text/plain, 41 bytes)
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Both",
+ "last_name": "New",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": "http://res.cloudinary.com/democloud/image/upload/v1700000003/profile_pictures/file3.jpg",
+ "plan": "pro_plus"
+}
+
+    cloudinary got /v1_1/democloud/image/upload folder=profile_pictures transformation= type=upload api_key=1234567890 timestamp=now, signed; file "me.gif" 41 bytes fa525d53
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    profile_picture=@me.webp (image/webp, 42 bytes)
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Both",
+ "last_name": "New",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": "http://res.cloudinary.com/democloud/image/upload/v1700000004/profile_pictures/file4.jpg",
+ "plan": "pro_plus"
+}
+
+    cloudinary got /v1_1/democloud/image/upload folder=profile_pictures transformation= type=upload api_key=1234567890 timestamp=now, signed; file "me.webp" 42 bytes c90cff65
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    profile_picture=@me.txt (image/png, 90 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "profile_picture": [
+  "File extension “txt” is not allowed. Allowed extensions are: bmp, dib, gif, jfif, jpe, jpg, jpeg, pbm, pgm, ppm, pnm, pfm, png, apng, blp, bufr, cur, pcx, dcx, dds, ps, eps, fit, fits, fli, flc, ftc, ftu, gbr, grib, h5, hdf, jp2, j2k, jpc, jpf, jpx, j2c, icns, ico, im, iim, mpg, mpeg, tif, tiff, mpo, msp, palm, pcd, pdf, pxr, psd, qoi, bw, rgb, rgba, sgi, ras, tga, icb, vda, vst, webp, wmf, emf, xbm, xpm."
+ ]
+}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    profile_picture=@me (image/png, 90 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "profile_picture": [
+  "File extension “” is not allowed. Allowed extensions are: bmp, dib, gif, jfif, jpe, jpg, jpeg, pbm, pgm, ppm, pnm, pfm, png, apng, blp, bufr, cur, pcx, dcx, dds, ps, eps, fit, fits, fli, flc, ftc, ftu, gbr, grib, h5, hdf, jp2, j2k, jpc, jpf, jpx, j2c, icns, ico, im, iim, mpg, mpeg, tif, tiff, mpo, msp, palm, pcd, pdf, pxr, psd, qoi, bw, rgb, rgba, sgi, ras, tga, icb, vda, vst, webp, wmf, emf, xbm, xpm."
+ ]
+}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    profile_picture=@me.png (image/png, 13 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"profile_picture":["Upload a valid image. The file you uploaded was either not an image or a corrupted image."]}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    profile_picture=@me.png (image/png, 0 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"profile_picture":["The submitted file is empty."]}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    profile_picture=@me.png (image/png, 60 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"profile_picture":["Upload a valid image. The file you uploaded was either not an image or a corrupted image."]}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    profile_picture=
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Both",
+ "last_name": "New",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
+>>> PATCH /api/v1/user/my-info/ as owner
+    profile_picture=text
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"profile_picture":["The submitted data was not a file. Check the encoding type on the form."]}
+
++++ user_user
+    {"id": 1, "plan": "pro_plus", "email": "owner@example.com", "is_staff": false, "password": "<hash of 1200000 rounds>", "is_active": true, "last_name": "New", "first_name": "Both", "last_login": null, "date_joined": "<the seeded time>+00:00", "is_superuser": false, "profile_picture": null}
+    {"id": 2, "plan": "free", "email": "other@example.com", "is_staff": false, "password": "<hash of 1200000 rounds>", "is_active": true, "last_name": "Other", "first_name": "Bob", "last_login": null, "date_joined": "<the seeded time>+00:00", "is_superuser": false, "profile_picture": null}
+    {"id": 3, "plan": "owner", "email": "admin@example.com", "is_staff": true, "password": "<hash of 1200000 rounds>", "is_active": true, "last_name": "Admin", "first_name": "Ada", "last_login": null, "date_joined": "<the seeded time>+00:00", "is_superuser": true, "profile_picture": null}
+    {"id": 4, "plan": "free", "email": "inactive@example.com", "is_staff": false, "password": "<hash of 1200000 rounds>", "is_active": false, "last_name": "Active", "first_name": "Ina", "last_login": null, "date_joined": "<the seeded time>+00:00", "is_superuser": false, "profile_picture": null}
+

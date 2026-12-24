@@ -1,0 +1,2702 @@
+>>> POST /api/v1/pwbunits/ as owner
+    {"unit_name": "john-doe", "first_name": "John", "last_name": "Doe", "headline": "Software Engineer <b>&amp; more</b> \u2028 \ud83d\ude00",
+ "email": "john@example.com", "phone": "+1234567890", "location": "New York", "about": "About me\nsecond line", "template": "modern",
+ "skills": [{"name": "Python", "category": "Backend", "level": "Expert", "order": 2}, {"name": "Go", "category": null, "level":… (1991 bytes)
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "John",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": null,
+ "skills": [
+  {
+   "name": "SQL",
+   "category": null,
+   "level": null,
+   "order": 0
+  },
+  {
+   "name": "Go",
+   "category": null,
+   "level": null,
+   "order": 1
+  },
+  {
+   "name": "Python",
+   "category": "Backend",
+   "level": "Expert",
+   "order": 2
+  }
+ ],
+ "links": [
+  {
+   "name": "GitHub",
+   "url": "https://github.com/johndoe"
+  },
+  {
+   "name": "ftp",
+   "url": "ftp://files.example.com/a?b=c&d=e"
+  }
+ ],
+ "languages": [
+  {
+   "name": "English",
+   "level": "Native"
+  },
+  {
+   "name": "German",
+   "level": "B2 Upper-Intermediate"
+  }
+ ],
+ "experience_units": [
+  {
+   "id": 1,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "My App",
+   "category": "Web",
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": null,
+   "links": [
+    {
+     "name": "Live",
+     "url": "https://myapp.example.com"
+    },
+    {
+     "name": "Code",
+     "url": "https://code.example.com"
+    }
+   ],
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "No links",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 3
+  }
+ ],
+ "certifications": [
+  {
+   "id": 1,
+   "name": "AWS Certified",
+   "issuing_organization": "Amazon",
+   "issue_date": "2022-01-01",
+   "expiry_date": "2025-01-01",
+   "credential_id": "X1",
+   "credential_url": "https://aws.example.com/x",
+   "image": null,
+   "order": 0
+  }
+ ],
+ "awards": [
+  {
+   "title": "Best Dev",
+   "issuer": "DevConf",
+   "date": "2023-06-01",
+   "description": null,
+   "order": 0
+  }
+ ],
+ "custom_sections": [
+  {
+   "title": "Empty",
+   "order": 0,
+   "items": []
+  },
+  {
+   "title": "Publications",
+   "order": 1,
+   "items": [
+    {
+     "title": "Other",
+     "subtitle": null,
+     "from_date": "2020-01-01",
+     "to_date": "2021-01-01",
+     "description": "d",
+     "url": "https://x.example.com",
+     "order": 0
+    },
+    {
+     "title": "My Paper",
+     "subtitle": "Journal",
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 1
+    }
+   ]
+  }
+ ],
+ "photos": []
+}
+
+>>> GET /api/v1/pwbunits/john-doe/ as nobody
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "John",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [
+  {
+   "name": "SQL",
+   "category": null,
+   "level": null,
+   "order": 0
+  },
+  {
+   "name": "Go",
+   "category": null,
+   "level": null,
+   "order": 1
+  },
+  {
+   "name": "Python",
+   "category": "Backend",
+   "level": "Expert",
+   "order": 2
+  }
+ ],
+ "links": [
+  {
+   "name": "GitHub",
+   "url": "https://github.com/johndoe"
+  },
+  {
+   "name": "ftp",
+   "url": "ftp://files.example.com/a?b=c&d=e"
+  }
+ ],
+ "languages": [
+  {
+   "name": "English",
+   "level": "Native"
+  },
+  {
+   "name": "German",
+   "level": "B2 Upper-Intermediate"
+  }
+ ],
+ "experience_units": [
+  {
+   "id": 1,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "My App",
+   "category": "Web",
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_project_images/a.jpg",
+   "links": [
+    {
+     "name": "Live",
+     "url": "https://myapp.example.com"
+    },
+    {
+     "name": "Code",
+     "url": "https://code.example.com"
+    }
+   ],
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "No links",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 3
+  }
+ ],
+ "certifications": [
+  {
+   "id": 1,
+   "name": "AWS Certified",
+   "issuing_organization": "Amazon",
+   "issue_date": "2022-01-01",
+   "expiry_date": "2025-01-01",
+   "credential_id": "X1",
+   "credential_url": "https://aws.example.com/x",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_certification_images/b.png",
+   "order": 0
+  }
+ ],
+ "awards": [
+  {
+   "title": "Best Dev",
+   "issuer": "DevConf",
+   "date": "2023-06-01",
+   "description": null,
+   "order": 0
+  }
+ ],
+ "custom_sections": [
+  {
+   "title": "Empty",
+   "order": 0,
+   "items": []
+  },
+  {
+   "title": "Publications",
+   "order": 1,
+   "items": [
+    {
+     "title": "Other",
+     "subtitle": null,
+     "from_date": "2020-01-01",
+     "to_date": "2021-01-01",
+     "description": "d",
+     "url": "https://x.example.com",
+     "order": 0
+    },
+    {
+     "title": "My Paper",
+     "subtitle": "Journal",
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 1
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    {"first_name": "Updated", "unit_name": "ignored"}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "Updated",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [
+  {
+   "name": "SQL",
+   "category": null,
+   "level": null,
+   "order": 0
+  },
+  {
+   "name": "Go",
+   "category": null,
+   "level": null,
+   "order": 1
+  },
+  {
+   "name": "Python",
+   "category": "Backend",
+   "level": "Expert",
+   "order": 2
+  }
+ ],
+ "links": [
+  {
+   "name": "GitHub",
+   "url": "https://github.com/johndoe"
+  },
+  {
+   "name": "ftp",
+   "url": "ftp://files.example.com/a?b=c&d=e"
+  }
+ ],
+ "languages": [
+  {
+   "name": "English",
+   "level": "Native"
+  },
+  {
+   "name": "German",
+   "level": "B2 Upper-Intermediate"
+  }
+ ],
+ "experience_units": [
+  {
+   "id": 1,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "My App",
+   "category": "Web",
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_project_images/a.jpg",
+   "links": [
+    {
+     "name": "Live",
+     "url": "https://myapp.example.com"
+    },
+    {
+     "name": "Code",
+     "url": "https://code.example.com"
+    }
+   ],
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "No links",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 3
+  }
+ ],
+ "certifications": [
+  {
+   "id": 1,
+   "name": "AWS Certified",
+   "issuing_organization": "Amazon",
+   "issue_date": "2022-01-01",
+   "expiry_date": "2025-01-01",
+   "credential_id": "X1",
+   "credential_url": "https://aws.example.com/x",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_certification_images/b.png",
+   "order": 0
+  }
+ ],
+ "awards": [
+  {
+   "title": "Best Dev",
+   "issuer": "DevConf",
+   "date": "2023-06-01",
+   "description": null,
+   "order": 0
+  }
+ ],
+ "custom_sections": [
+  {
+   "title": "Empty",
+   "order": 0,
+   "items": []
+  },
+  {
+   "title": "Publications",
+   "order": 1,
+   "items": [
+    {
+     "title": "Other",
+     "subtitle": null,
+     "from_date": "2020-01-01",
+     "to_date": "2021-01-01",
+     "description": "d",
+     "url": "https://x.example.com",
+     "order": 0
+    },
+    {
+     "title": "My Paper",
+     "subtitle": "Journal",
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 1
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    {"skills": []}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "Updated",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [],
+ "links": [
+  {
+   "name": "GitHub",
+   "url": "https://github.com/johndoe"
+  },
+  {
+   "name": "ftp",
+   "url": "ftp://files.example.com/a?b=c&d=e"
+  }
+ ],
+ "languages": [
+  {
+   "name": "English",
+   "level": "Native"
+  },
+  {
+   "name": "German",
+   "level": "B2 Upper-Intermediate"
+  }
+ ],
+ "experience_units": [
+  {
+   "id": 1,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "My App",
+   "category": "Web",
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_project_images/a.jpg",
+   "links": [
+    {
+     "name": "Live",
+     "url": "https://myapp.example.com"
+    },
+    {
+     "name": "Code",
+     "url": "https://code.example.com"
+    }
+   ],
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "No links",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 3
+  }
+ ],
+ "certifications": [
+  {
+   "id": 1,
+   "name": "AWS Certified",
+   "issuing_organization": "Amazon",
+   "issue_date": "2022-01-01",
+   "expiry_date": "2025-01-01",
+   "credential_id": "X1",
+   "credential_url": "https://aws.example.com/x",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_certification_images/b.png",
+   "order": 0
+  }
+ ],
+ "awards": [
+  {
+   "title": "Best Dev",
+   "issuer": "DevConf",
+   "date": "2023-06-01",
+   "description": null,
+   "order": 0
+  }
+ ],
+ "custom_sections": [
+  {
+   "title": "Empty",
+   "order": 0,
+   "items": []
+  },
+  {
+   "title": "Publications",
+   "order": 1,
+   "items": [
+    {
+     "title": "Other",
+     "subtitle": null,
+     "from_date": "2020-01-01",
+     "to_date": "2021-01-01",
+     "description": "d",
+     "url": "https://x.example.com",
+     "order": 0
+    },
+    {
+     "title": "My Paper",
+     "subtitle": "Journal",
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 1
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    {"skills": [{"name": "New"}], "links": [], "languages": [], "awards": [], "custom_sections": [{"title": "Only", "items": [{"title": "x"}]}]}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "Updated",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [
+  {
+   "name": "New",
+   "category": null,
+   "level": null,
+   "order": 0
+  }
+ ],
+ "links": [],
+ "languages": [],
+ "experience_units": [
+  {
+   "id": 1,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "My App",
+   "category": "Web",
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_project_images/a.jpg",
+   "links": [
+    {
+     "name": "Live",
+     "url": "https://myapp.example.com"
+    },
+    {
+     "name": "Code",
+     "url": "https://code.example.com"
+    }
+   ],
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "No links",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 3
+  }
+ ],
+ "certifications": [
+  {
+   "id": 1,
+   "name": "AWS Certified",
+   "issuing_organization": "Amazon",
+   "issue_date": "2022-01-01",
+   "expiry_date": "2025-01-01",
+   "credential_id": "X1",
+   "credential_url": "https://aws.example.com/x",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_certification_images/b.png",
+   "order": 0
+  }
+ ],
+ "awards": [],
+ "custom_sections": [
+  {
+   "title": "Only",
+   "order": 0,
+   "items": [
+    {
+     "title": "x",
+     "subtitle": null,
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    {"portfolio_items": [{"id": 2, "title": "Second first", "order": 0, "links": [{"name": "n", "url": "http://a.bc"}]}, {"id": 1, "title": "First second"}]}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "Updated",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [
+  {
+   "name": "New",
+   "category": null,
+   "level": null,
+   "order": 0
+  }
+ ],
+ "links": [],
+ "languages": [],
+ "experience_units": [
+  {
+   "id": 1,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "First second",
+   "category": "Web",
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_project_images/a.jpg",
+   "links": [],
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "Second first",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [
+    {
+     "name": "n",
+     "url": "http://a.bc"
+    }
+   ],
+   "order": 0
+  }
+ ],
+ "certifications": [
+  {
+   "id": 1,
+   "name": "AWS Certified",
+   "issuing_organization": "Amazon",
+   "issue_date": "2022-01-01",
+   "expiry_date": "2025-01-01",
+   "credential_id": "X1",
+   "credential_url": "https://aws.example.com/x",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_certification_images/b.png",
+   "order": 0
+  }
+ ],
+ "awards": [],
+ "custom_sections": [
+  {
+   "title": "Only",
+   "order": 0,
+   "items": [
+    {
+     "title": "x",
+     "subtitle": null,
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    {"portfolio_items": [{"id": 1, "title": "Kept", "category": null}, {"title": "New"}, {"id": 999, "title": "Unknown id"}]}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "Updated",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [
+  {
+   "name": "New",
+   "category": null,
+   "level": null,
+   "order": 0
+  }
+ ],
+ "links": [],
+ "languages": [],
+ "experience_units": [
+  {
+   "id": 1,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "Kept",
+   "category": null,
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_project_images/a.jpg",
+   "links": [],
+   "order": 0
+  },
+  {
+   "id": 3,
+   "title": "New",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 0
+  },
+  {
+   "id": 4,
+   "title": "Unknown id",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 0
+  }
+ ],
+ "certifications": [
+  {
+   "id": 1,
+   "name": "AWS Certified",
+   "issuing_organization": "Amazon",
+   "issue_date": "2022-01-01",
+   "expiry_date": "2025-01-01",
+   "credential_id": "X1",
+   "credential_url": "https://aws.example.com/x",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_certification_images/b.png",
+   "order": 0
+  }
+ ],
+ "awards": [],
+ "custom_sections": [
+  {
+   "title": "Only",
+   "order": 0,
+   "items": [
+    {
+     "title": "x",
+     "subtitle": null,
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    {"portfolio_items": [{"id": 1, "title": "Twice"}, {"id": 1, "title": "Twice again", "links": [{"name": "n", "url": "http://a.bc"}]}]}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "Updated",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [
+  {
+   "name": "New",
+   "category": null,
+   "level": null,
+   "order": 0
+  }
+ ],
+ "links": [],
+ "languages": [],
+ "experience_units": [
+  {
+   "id": 1,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "Twice again",
+   "category": null,
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_project_images/a.jpg",
+   "links": [
+    {
+     "name": "n",
+     "url": "http://a.bc"
+    }
+   ],
+   "order": 0
+  }
+ ],
+ "certifications": [
+  {
+   "id": 1,
+   "name": "AWS Certified",
+   "issuing_organization": "Amazon",
+   "issue_date": "2022-01-01",
+   "expiry_date": "2025-01-01",
+   "credential_id": "X1",
+   "credential_url": "https://aws.example.com/x",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_certification_images/b.png",
+   "order": 0
+  }
+ ],
+ "awards": [],
+ "custom_sections": [
+  {
+   "title": "Only",
+   "order": 0,
+   "items": [
+    {
+     "title": "x",
+     "subtitle": null,
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    {"certifications": [{"id": 1, "name": "Renamed", "issuing_organization": "Amazon"}, {"name": "Second", "issuing_organization": "O", "order": 5}]}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "Updated",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [
+  {
+   "name": "New",
+   "category": null,
+   "level": null,
+   "order": 0
+  }
+ ],
+ "links": [],
+ "languages": [],
+ "experience_units": [
+  {
+   "id": 1,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "Twice again",
+   "category": null,
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_project_images/a.jpg",
+   "links": [
+    {
+     "name": "n",
+     "url": "http://a.bc"
+    }
+   ],
+   "order": 0
+  }
+ ],
+ "certifications": [
+  {
+   "id": 1,
+   "name": "Renamed",
+   "issuing_organization": "Amazon",
+   "issue_date": "2022-01-01",
+   "expiry_date": "2025-01-01",
+   "credential_id": "X1",
+   "credential_url": "https://aws.example.com/x",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_certification_images/b.png",
+   "order": 0
+  },
+  {
+   "id": 2,
+   "name": "Second",
+   "issuing_organization": "O",
+   "issue_date": null,
+   "expiry_date": null,
+   "credential_id": null,
+   "credential_url": null,
+   "image": null,
+   "order": 5
+  }
+ ],
+ "awards": [],
+ "custom_sections": [
+  {
+   "title": "Only",
+   "order": 0,
+   "items": [
+    {
+     "title": "x",
+     "subtitle": null,
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    {"certifications": []}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "Updated",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [
+  {
+   "name": "New",
+   "category": null,
+   "level": null,
+   "order": 0
+  }
+ ],
+ "links": [],
+ "languages": [],
+ "experience_units": [
+  {
+   "id": 1,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "Twice again",
+   "category": null,
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_project_images/a.jpg",
+   "links": [
+    {
+     "name": "n",
+     "url": "http://a.bc"
+    }
+   ],
+   "order": 0
+  }
+ ],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [
+  {
+   "title": "Only",
+   "order": 0,
+   "items": [
+    {
+     "title": "x",
+     "subtitle": null,
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    {"education_units": [{"institution": "Other", "from_date": "2020-01-01"}], "experience_units": []}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "Updated",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [
+  {
+   "name": "New",
+   "category": null,
+   "level": null,
+   "order": 0
+  }
+ ],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "Other",
+   "degree": null,
+   "field_of_study": null,
+   "location": null,
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "Twice again",
+   "category": null,
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_project_images/a.jpg",
+   "links": [
+    {
+     "name": "n",
+     "url": "http://a.bc"
+    }
+   ],
+   "order": 0
+  }
+ ],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [
+  {
+   "title": "Only",
+   "order": 0,
+   "items": [
+    {
+     "title": "x",
+     "subtitle": null,
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    {}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "Updated",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [
+  {
+   "name": "New",
+   "category": null,
+   "level": null,
+   "order": 0
+  }
+ ],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "Other",
+   "degree": null,
+   "field_of_study": null,
+   "location": null,
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "Twice again",
+   "category": null,
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_project_images/a.jpg",
+   "links": [
+    {
+     "name": "n",
+     "url": "http://a.bc"
+    }
+   ],
+   "order": 0
+  }
+ ],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [
+  {
+   "title": "Only",
+   "order": 0,
+   "items": [
+    {
+     "title": "x",
+     "subtitle": null,
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    {"first_name": "", "skills": [{}]}
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"first_name":["This field may not be blank."]}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    []
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"non_field_errors":["Invalid data. Expected a dictionary, but got list."]}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    {"skills": [{"level": "Expert"}]}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "Updated",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [
+  {
+   "name": "",
+   "category": null,
+   "level": "Expert",
+   "order": 0
+  }
+ ],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "Other",
+   "degree": null,
+   "field_of_study": null,
+   "location": null,
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "Twice again",
+   "category": null,
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_project_images/a.jpg",
+   "links": [
+    {
+     "name": "n",
+     "url": "http://a.bc"
+    }
+   ],
+   "order": 0
+  }
+ ],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [
+  {
+   "title": "Only",
+   "order": 0,
+   "items": [
+    {
+     "title": "x",
+     "subtitle": null,
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as owner
+    {"experience_units": [{"title": "t", "from_date": "2020-01-01", "to_date": "2019-01-01"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"experience_units":[{"to_date":["to_date must be later than from_date"]}]}
+
+>>> PUT /api/v1/pwbunits/john-doe/ as owner
+    {"first_name": "Put", "last_name": "Updated", "headline": "Put headline", "email": "put@example.com", "skills": []}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "Put",
+ "last_name": "Updated",
+ "headline": "Put headline",
+ "email": "put@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "Other",
+   "degree": null,
+   "field_of_study": null,
+   "location": null,
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "Twice again",
+   "category": null,
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/pwb_project_images/a.jpg",
+   "links": [
+    {
+     "name": "n",
+     "url": "http://a.bc"
+    }
+   ],
+   "order": 0
+  }
+ ],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [
+  {
+   "title": "Only",
+   "order": 0,
+   "items": [
+    {
+     "title": "x",
+     "subtitle": null,
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> PUT /api/v1/pwbunits/john-doe/ as owner
+    {"first_name": "Put"}
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"last_name":["This field is required."],"headline":["This field is required."],"email":["This field is required."]}
+
+>>> PUT /api/v1/pwbunits/john-doe/ as owner
+    {"unit_name": "john-doe", "first_name": "John", "last_name": "Doe", "headline": "Software Engineer <b>&amp; more</b> \u2028 \ud83d\ude00",
+ "email": "john@example.com", "phone": "+1234567890", "location": "New York", "about": "About me\nsecond line", "template": "modern",
+ "skills": [{"name": "Python", "category": "Backend", "level": "Expert", "order": 2}, {"name": "Go", "category": null, "level":… (1991 bytes)
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "John",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [
+  {
+   "name": "SQL",
+   "category": null,
+   "level": null,
+   "order": 0
+  },
+  {
+   "name": "Go",
+   "category": null,
+   "level": null,
+   "order": 1
+  },
+  {
+   "name": "Python",
+   "category": "Backend",
+   "level": "Expert",
+   "order": 2
+  }
+ ],
+ "links": [
+  {
+   "name": "GitHub",
+   "url": "https://github.com/johndoe"
+  },
+  {
+   "name": "ftp",
+   "url": "ftp://files.example.com/a?b=c&d=e"
+  }
+ ],
+ "languages": [
+  {
+   "name": "English",
+   "level": "Native"
+  },
+  {
+   "name": "German",
+   "level": "B2 Upper-Intermediate"
+  }
+ ],
+ "experience_units": [
+  {
+   "id": 3,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 4,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 5,
+   "title": "My App",
+   "category": "Web",
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": null,
+   "links": [
+    {
+     "name": "Live",
+     "url": "https://myapp.example.com"
+    },
+    {
+     "name": "Code",
+     "url": "https://code.example.com"
+    }
+   ],
+   "order": 0
+  },
+  {
+   "id": 6,
+   "title": "No links",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 3
+  }
+ ],
+ "certifications": [
+  {
+   "id": 3,
+   "name": "AWS Certified",
+   "issuing_organization": "Amazon",
+   "issue_date": "2022-01-01",
+   "expiry_date": "2025-01-01",
+   "credential_id": "X1",
+   "credential_url": "https://aws.example.com/x",
+   "image": null,
+   "order": 0
+  }
+ ],
+ "awards": [
+  {
+   "title": "Best Dev",
+   "issuer": "DevConf",
+   "date": "2023-06-01",
+   "description": null,
+   "order": 0
+  }
+ ],
+ "custom_sections": [
+  {
+   "title": "Empty",
+   "order": 0,
+   "items": []
+  },
+  {
+   "title": "Publications",
+   "order": 1,
+   "items": [
+    {
+     "title": "Other",
+     "subtitle": null,
+     "from_date": "2020-01-01",
+     "to_date": "2021-01-01",
+     "description": "d",
+     "url": "https://x.example.com",
+     "order": 0
+    },
+    {
+     "title": "My Paper",
+     "subtitle": "Journal",
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 1
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+=== somebody else
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as nobody
+    {"first_name": "Hack"}
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> PUT /api/v1/pwbunits/john-doe/ as nobody
+    {}
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> DELETE /api/v1/pwbunits/john-doe/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as other
+    {"first_name": "Hack"}
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> PUT /api/v1/pwbunits/john-doe/ as other
+    {}
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> DELETE /api/v1/pwbunits/john-doe/ as other
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> PATCH /api/v1/pwbunits/john-doe/ as admin
+    {"first_name": "Hack"}
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> PUT /api/v1/pwbunits/john-doe/ as admin
+    {}
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> DELETE /api/v1/pwbunits/john-doe/ as admin
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> PATCH /api/v1/pwbunits/missing/ as owner
+    {}
+<<< 404
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No PWBUnit matches the given query."}
+
+>>> DELETE /api/v1/pwbunits/missing/ as owner
+<<< 404
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No PWBUnit matches the given query."}
+
+>>> POST /api/v1/pwbunits/john-doe/ as owner
+    {}
+<<< 405
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"POST\" not allowed."}
+
+=== another unit's rows can't be taken over
+
+>>> POST /api/v1/pwbunits/ as owner
+    {"unit_name": "second", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "portfolio_items": [{"title": "mine", "id": 1}], "certifications": [{"name": "c", "issuing_organization": "o", "id": 3}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "second",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [
+  {
+   "id": 7,
+   "title": "mine",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 0
+  }
+ ],
+ "certifications": [
+  {
+   "id": 4,
+   "name": "c",
+   "issuing_organization": "o",
+   "issue_date": null,
+   "expiry_date": null,
+   "credential_id": null,
+   "credential_url": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> GET /api/v1/pwbunits/john-doe/ as nobody
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "John",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000000/PWBUnit_pdf_resumes/d.pdf",
+ "skills": [
+  {
+   "name": "SQL",
+   "category": null,
+   "level": null,
+   "order": 0
+  },
+  {
+   "name": "Go",
+   "category": null,
+   "level": null,
+   "order": 1
+  },
+  {
+   "name": "Python",
+   "category": "Backend",
+   "level": "Expert",
+   "order": 2
+  }
+ ],
+ "links": [
+  {
+   "name": "GitHub",
+   "url": "https://github.com/johndoe"
+  },
+  {
+   "name": "ftp",
+   "url": "ftp://files.example.com/a?b=c&d=e"
+  }
+ ],
+ "languages": [
+  {
+   "name": "English",
+   "level": "Native"
+  },
+  {
+   "name": "German",
+   "level": "B2 Upper-Intermediate"
+  }
+ ],
+ "experience_units": [
+  {
+   "id": 3,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 4,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 5,
+   "title": "My App",
+   "category": "Web",
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": null,
+   "links": [
+    {
+     "name": "Live",
+     "url": "https://myapp.example.com"
+    },
+    {
+     "name": "Code",
+     "url": "https://code.example.com"
+    }
+   ],
+   "order": 0
+  },
+  {
+   "id": 6,
+   "title": "No links",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 3
+  }
+ ],
+ "certifications": [
+  {
+   "id": 3,
+   "name": "AWS Certified",
+   "issuing_organization": "Amazon",
+   "issue_date": "2022-01-01",
+   "expiry_date": "2025-01-01",
+   "credential_id": "X1",
+   "credential_url": "https://aws.example.com/x",
+   "image": null,
+   "order": 0
+  }
+ ],
+ "awards": [
+  {
+   "title": "Best Dev",
+   "issuer": "DevConf",
+   "date": "2023-06-01",
+   "description": null,
+   "order": 0
+  }
+ ],
+ "custom_sections": [
+  {
+   "title": "Empty",
+   "order": 0,
+   "items": []
+  },
+  {
+   "title": "Publications",
+   "order": 1,
+   "items": [
+    {
+     "title": "Other",
+     "subtitle": null,
+     "from_date": "2020-01-01",
+     "to_date": "2021-01-01",
+     "description": "d",
+     "url": "https://x.example.com",
+     "order": 0
+    },
+    {
+     "title": "My Paper",
+     "subtitle": "Journal",
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 1
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000000/PWBUnit_photos_pwb/c.jpg",
+   "is_main": false
+  },
+  {
+   "id": 2,
+   "image": "http://res.cloudinary.com/democloud/image/upload/f.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": null,
+   "is_main": false
+  }
+ ]
+}
+
+>>> DELETE /api/v1/pwbunits/john-doe/ as owner
+<<< 204
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> GET /api/v1/pwbunits/john-doe/ as owner
+<<< 404
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No PWBUnit matches the given query."}
+
++++ pwb_pwbunit
+    {"id": 2, "about": null, "email": "a@b.com", "phone": null, "headline": "H", "location": null, "owner_id": 1, "template": "classic", "last_name": "B", "unit_name": "second", "first_name": "A", "pdf_resume": null}
+
++++ pwb_skill
+
++++ pwb_link
+
++++ pwb_language
+
++++ pwb_experienceunit
+
++++ pwb_educationunit
+
++++ pwb_portfolioitemlink
+
++++ pwb_award
+
++++ pwb_customsection
+
++++ pwb_customsectionitem
+
++++ pwb_photo
+
++++ pwb_pwbunitview
+

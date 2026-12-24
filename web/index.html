@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Personal Website Builder — create and manage your professional online presence" />
+    <title>PWB — Personal Website Builder</title>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/inter-latin-b7d69baf.woff2" />
+    <script>
+      window._env_ = { API_BASE_URL: "%API%" }; // written by the server
+      (function () {
+        var page = document.documentElement.classList;
+        var saved = localStorage.getItem("theme");
+        if (saved === "dark" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches)) page.add("dark");
+        // The finished pages are for guests. Whoever is signed in waits for theirs.
+        if (localStorage.getItem("access_token") && localStorage.getItem("refresh_token")) page.add("waiting");
+        // Until the code is there, a form would send itself, with the password in the address.
+        addEventListener("submit", function (e) { e.preventDefault(); });
+      })();
+    </script>
+    <style>.waiting #root { visibility: hidden }</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
