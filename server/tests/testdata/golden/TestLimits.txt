@@ -1,0 +1,28 @@
+=== 22 × token: map[400:20 429:2]
+    {"detail":"Request was throttled. Expected available in <n> seconds."}
+    Retry-After: true
+
+=== 12 × register: map[400:10 429:2]
+    {"detail":"Request was throttled. Expected available in <n> seconds."}
+    Retry-After: true
+
+=== 3 × admin register, the same counter: map[400:3]
+    {"email":["This field is required."],"password":["This field is required."],"first_name":["This field is required."],"last_name":["This field is required."],"secret_code":["This field is required."]}
+    Retry-After: false
+
+=== 122 × track: map[404:120 429:2]
+    {"detail":"Request was throttled. Expected available in <n> seconds."}
+    Retry-After: true
+
+=== 62 × engagement: map[404:60 429:2]
+    {"detail":"Request was throttled. Expected available in <n> seconds."}
+    Retry-After: true
+
+=== 130 × track, signed in: map[404:130]
+    {"detail":"No PWBUnit matches the given query."}
+    Retry-After: false
+
+=== 100 × refresh: map[400:100]
+    {"refresh":["This field is required."]}
+    Retry-After: false
+

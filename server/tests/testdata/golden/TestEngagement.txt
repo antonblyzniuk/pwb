@@ -1,0 +1,379 @@
+>>> POST /api/v1/pwbunits/ as owner
+    {"unit_name": "mine", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com"}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "mine",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    {"session_id": "s-1", "referrer": "https://www.google.com/", "page_url": "http://localhost/cv/mine", "time_on_page": 45, "scroll_depth": 80, "screen_width": 1440, "screen_height": 900, "viewport_width": 1200, "viewport_height": 800,
+ "language": "en-US", "timezone": "Europe/Kyiv", "color_scheme": "dark", "connection_type": "4g", "pdf_downloaded": true, "email_clicked": false, "phone_clicked": fals… (486 bytes)
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    {"time_on_page": -1, "scroll_depth": 101, "screen_width": 10001, "screen_height": "x", "viewport_width": 1.5, "viewport_height": null}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "time_on_page": [
+  "Ensure this value is greater than or equal to 0."
+ ],
+ "scroll_depth": [
+  "Ensure this value is less than or equal to 100."
+ ],
+ "screen_width": [
+  "Ensure this value is less than or equal to 10000."
+ ],
+ "screen_height": [
+  "A valid integer is required."
+ ],
+ "viewport_width": [
+  "A valid integer is required."
+ ]
+}
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    {"session_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "referrer": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "page_url": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx… (980 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "session_id": [
+  "Ensure this field has no more than 64 characters."
+ ],
+ "referrer": [
+  "Ensure this field has no more than 200 characters."
+ ],
+ "page_url": [
+  "Ensure this field has no more than 500 characters."
+ ],
+ "language": [
+  "Ensure this field has no more than 20 characters."
+ ],
+ "timezone": [
+  "Ensure this field has no more than 60 characters."
+ ],
+ "color_scheme": [
+  "\"blue\" is not a valid choice."
+ ],
+ "connection_type": [
+  "\"5g\" is not a valid choice."
+ ]
+}
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    {"session_id": null, "color_scheme": null, "pdf_downloaded": null, "links_clicked": null, "sections_viewed": "x"}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "session_id": [
+  "This field may not be null."
+ ],
+ "color_scheme": [
+  "This field may not be null."
+ ],
+ "pdf_downloaded": [
+  "This field may not be null."
+ ],
+ "links_clicked": [
+  "This field may not be null."
+ ],
+ "sections_viewed": [
+  "Expected a list of items but got type \"str\"."
+ ]
+}
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    {"pdf_downloaded": "maybe", "email_clicked": 2, "phone_clicked": []}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"pdf_downloaded":["Must be a valid boolean."],"email_clicked":["Must be a valid boolean."],"phone_clicked":["Must be a valid boolean."]}
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    {"links_clicked": ["", 5, null, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", ["a"]], "sections_viewed": {"a": 1}}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "links_clicked": {
+  "0": [
+   "This field may not be blank."
+  ],
+  "2": [
+   "This field may not be null."
+  ],
+  "3": [
+   "Ensure this field has no more than 100 characters."
+  ],
+  "4": [
+   "Not a valid string."
+  ]
+ },
+ "sections_viewed": [
+  "Expected a list of items but got type \"dict\"."
+ ]
+}
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    {"links_clicked": ["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21"]}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links_clicked":["Ensure this field has no more than 20 elements."]}
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    []
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"non_field_errors":["Invalid data. Expected a dictionary, but got list."]}
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    5
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"non_field_errors":["Invalid data. Expected a dictionary, but got int."]}
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    {
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+
+>>> POST /api/v1/pwbunits/missing/track-engagement/ as nobody
+    {"session_id": "s-1", "referrer": "https://www.google.com/", "page_url": "http://localhost/cv/mine", "time_on_page": 45, "scroll_depth": 80, "screen_width": 1440, "screen_height": 900, "viewport_width": 1200, "viewport_height": 800,
+ "language": "en-US", "timezone": "Europe/Kyiv", "color_scheme": "dark", "connection_type": "4g", "pdf_downloaded": true, "email_clicked": false, "phone_clicked": fals… (486 bytes)
+<<< 404
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No PWBUnit matches the given query."}
+
+>>> GET /api/v1/pwbunits/mine/track-engagement/ as nobody
+<<< 405
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"GET\" not allowed."}
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    User-Agent: HeadlessChrome
+    {"session_id": "s-1", "referrer": "https://www.google.com/", "page_url": "http://localhost/cv/mine", "time_on_page": 45, "scroll_depth": 80, "screen_width": 1440, "screen_height": 900, "viewport_width": 1200, "viewport_height": 800,
+ "language": "en-US", "timezone": "Europe/Kyiv", "color_scheme": "dark", "connection_type": "4g", "pdf_downloaded": true, "email_clicked": false, "phone_clicked": fals… (486 bytes)
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    User-Agent: HeadlessChrome
+    {"pdf_downloaded": "maybe"}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"pdf_downloaded":["Must be a valid boolean."]}
+
++++ pwb_pwbunitengagement
+    {"id": 1, "ip_hash": "7f60d869b36f6e64c0c99395754c14658bc62173eadceb489ea008ddfe76398d", "language": "en-US", "page_url": "http://localhost/cv/mine", "referrer": "https://www.google.com/", "timezone": "Europe/Kyiv", "timestamp": "<time+00:00>", "session_id": "s-1", "device_type": "desktop", "pwb_unit_id": 1, "color_scheme": "dark", "screen_width": 1440, "scroll_depth": 80, "time_on_page": 45, "email_clicked": false, "links_clicked": ["GitHub", "Download CV"], "phone_clicked": false, "screen_height": 900, "pdf_downloaded": true, "viewport_width": 1200, "connection_type": "4g", "sections_viewed": ["about", "skills"], "viewport_height": 800}
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    Referer: https://www.linkedin.com/feed/
+    {}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    Referer: https://www.linkedin.com/feed/
+    {"session_id": "s-1", "referrer": "https://www.google.com/", "page_url": "http://localhost/cv/mine", "time_on_page": 45, "scroll_depth": 80, "screen_width": 1440, "screen_height": 900, "viewport_width": 1200, "viewport_height": 800,
+ "language": "en-US", "timezone": "Europe/Kyiv", "color_scheme": "dark", "connection_type": "4g", "pdf_downloaded": true, "email_clicked": false, "phone_clicked": fals… (486 bytes)
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    Referer: https://www.linkedin.com/feed/
+    {"session_id": "s-1", "referrer": "https://www.google.com/", "page_url": "http://localhost/cv/mine", "time_on_page": 99, "scroll_depth": 80, "screen_width": 1440, "screen_height": 900, "viewport_width": 1200, "viewport_height": 800,
+ "language": "en-US", "timezone": "Europe/Kyiv", "color_scheme": "dark", "connection_type": "4g", "pdf_downloaded": true, "email_clicked": false, "phone_clicked": fals… (486 bytes)
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    Referer: https://www.linkedin.com/feed/
+    {"session_id": "s-2", "referrer": "https://www.google.com/", "page_url": "http://localhost/cv/mine", "time_on_page": 45, "scroll_depth": 80, "screen_width": 1440, "screen_height": 900, "viewport_width": 1200, "viewport_height": 800,
+ "language": "en-US", "timezone": "Europe/Kyiv", "color_scheme": "dark", "connection_type": "4g", "pdf_downloaded": true, "email_clicked": false, "phone_clicked": fals… (486 bytes)
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    Referer: https://www.linkedin.com/feed/
+    {"session_id": "s-2"}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    Referer: https://www.linkedin.com/feed/
+    {"pdf_downloaded": "yes", "email_clicked": "on", "phone_clicked": 1, "time_on_page": "12", "links_clicked": [" a ", 5, 1.5], "screen_width": 0}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    Referer: https://www.linkedin.com/feed/
+    {"session_id": " s-3 ", "referrer": " "}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track-engagement/ as nobody
+    Referer: https://www.linkedin.com/feed/
+    session_id=form
+    time_on_page=
+    links_clicked=a
+    links_clicked=b
+    pdf_downloaded=true
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
++++ pwb_pwbunitengagement
+    {"id": 1, "ip_hash": "sha256 of the visitor's address", "language": "", "page_url": "", "referrer": "linkedin.com", "timezone": "", "timestamp": "<time+00:00>", "session_id": "", "device_type": "desktop", "pwb_unit_id": 1, "color_scheme": "", "screen_width": null, "scroll_depth": null, "time_on_page": null, "email_clicked": false, "links_clicked": [], "phone_clicked": false, "screen_height": null, "pdf_downloaded": false, "viewport_width": null, "connection_type": "", "sections_viewed": [], "viewport_height": null}
+    {"id": 2, "ip_hash": "sha256 of the visitor's address", "language": "en-US", "page_url": "http://localhost/cv/mine", "referrer": "https://www.google.com/", "timezone": "Europe/Kyiv", "timestamp": "<time+00:00>", "session_id": "s-1", "device_type": "desktop", "pwb_unit_id": 1, "color_scheme": "dark", "screen_width": 1440, "scroll_depth": 80, "time_on_page": 99, "email_clicked": false, "links_clicked": ["GitHub", "Download CV"], "phone_clicked": false, "screen_height": 900, "pdf_downloaded": true, "viewport_width": 1200, "connection_type": "4g", "sections_viewed": ["about", "skills"], "viewport_height": 800}
+    {"id": 3, "ip_hash": "sha256 of the visitor's address", "language": "", "page_url": "", "referrer": "linkedin.com", "timezone": "", "timestamp": "<time+00:00>", "session_id": "s-2", "device_type": "desktop", "pwb_unit_id": 1, "color_scheme": "", "screen_width": null, "scroll_depth": null, "time_on_page": null, "email_clicked": false, "links_clicked": [], "phone_clicked": false, "screen_height": null, "pdf_downloaded": false, "viewport_width": null, "connection_type": "", "sections_viewed": [], "viewport_height": null}
+    {"id": 4, "ip_hash": "sha256 of the visitor's address", "language": "", "page_url": "", "referrer": "linkedin.com", "timezone": "", "timestamp": "<time+00:00>", "session_id": "", "device_type": "desktop", "pwb_unit_id": 1, "color_scheme": "", "screen_width": 0, "scroll_depth": null, "time_on_page": 12, "email_clicked": true, "links_clicked": ["a", "5", "1.5"], "phone_clicked": true, "screen_height": null, "pdf_downloaded": true, "viewport_width": null, "connection_type": "", "sections_viewed": [], "viewport_height": null}
+    {"id": 5, "ip_hash": "sha256 of the visitor's address", "language": "", "page_url": "", "referrer": "linkedin.com", "timezone": "", "timestamp": "<time+00:00>", "session_id": "s-3", "device_type": "desktop", "pwb_unit_id": 1, "color_scheme": "", "screen_width": null, "scroll_depth": null, "time_on_page": null, "email_clicked": false, "links_clicked": [], "phone_clicked": false, "screen_height": null, "pdf_downloaded": false, "viewport_width": null, "connection_type": "", "sections_viewed": [], "viewport_height": null}
+    {"id": 6, "ip_hash": "sha256 of the visitor's address", "language": "", "page_url": "", "referrer": "linkedin.com", "timezone": "", "timestamp": "<time+00:00>", "session_id": "form", "device_type": "desktop", "pwb_unit_id": 1, "color_scheme": "", "screen_width": null, "scroll_depth": null, "time_on_page": null, "email_clicked": false, "links_clicked": ["a", "b"], "phone_clicked": false, "screen_height": null, "pdf_downloaded": true, "viewport_width": null, "connection_type": "", "sections_viewed": [], "viewport_height": null}
+

@@ -1,0 +1,2105 @@
+>>> GET /api/v1/pwbunits/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> GET /api/v1/pwbunits/ as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"count":0,"next":null,"previous":null,"results":[]}
+
+>>> GET /api/v1/pwbunits/ as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": "http://<server>/api/v1/pwbunits/?page=2",
+ "previous": null,
+ "results": [
+  {
+   "unit_name": "unit-00",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-02",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-04",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-06",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-08",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-10",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-12",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-14",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-16",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-18",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-20",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-22",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-24",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-26",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-28",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-30",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-32",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-34",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-36",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-38",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page=2 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": null,
+ "previous": "http://<server>/api/v1/pwbunits/",
+ "results": [
+  {
+   "unit_name": "unit-40",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-42",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-44",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page=3 as owner
+<<< 404
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Invalid page."}
+
+>>> GET /api/v1/pwbunits/?page=last as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": null,
+ "previous": "http://<server>/api/v1/pwbunits/",
+ "results": [
+  {
+   "unit_name": "unit-40",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-42",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-44",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page=0 as owner
+<<< 404
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Invalid page."}
+
+>>> GET /api/v1/pwbunits/?page=-1 as owner
+<<< 404
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Invalid page."}
+
+>>> GET /api/v1/pwbunits/?page=x as owner
+<<< 404
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Invalid page."}
+
+>>> GET /api/v1/pwbunits/?page= as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": "http://<server>/api/v1/pwbunits/?page=2",
+ "previous": null,
+ "results": [
+  {
+   "unit_name": "unit-00",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-02",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-04",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-06",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-08",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-10",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-12",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-14",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-16",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-18",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-20",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-22",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-24",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-26",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-28",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-30",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-32",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-34",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-36",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-38",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page_size=5 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": "http://<server>/api/v1/pwbunits/?page=2&page_size=5",
+ "previous": null,
+ "results": [
+  {
+   "unit_name": "unit-00",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-02",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-04",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-06",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-08",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page_size=5&page=2 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": "http://<server>/api/v1/pwbunits/?page=3&page_size=5",
+ "previous": "http://<server>/api/v1/pwbunits/?page_size=5",
+ "results": [
+  {
+   "unit_name": "unit-10",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-12",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-14",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-16",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-18",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page_size=5&page=5 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": null,
+ "previous": "http://<server>/api/v1/pwbunits/?page=4&page_size=5",
+ "results": [
+  {
+   "unit_name": "unit-40",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-42",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-44",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page=2&page_size=5&x=y%20z as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": "http://<server>/api/v1/pwbunits/?page=3&page_size=5&x=y+z",
+ "previous": "http://<server>/api/v1/pwbunits/?page_size=5&x=y+z",
+ "results": [
+  {
+   "unit_name": "unit-10",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-12",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-14",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-16",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-18",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page_size=1000 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": null,
+ "previous": null,
+ "results": [
+  {
+   "unit_name": "unit-00",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-02",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-04",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-06",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-08",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-10",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-12",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-14",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-16",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-18",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-20",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-22",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-24",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-26",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-28",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-30",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-32",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-34",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-36",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-38",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-40",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-42",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-44",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page_size=0 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": "http://<server>/api/v1/pwbunits/?page=2&page_size=0",
+ "previous": null,
+ "results": [
+  {
+   "unit_name": "unit-00",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-02",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-04",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-06",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-08",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-10",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-12",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-14",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-16",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-18",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-20",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-22",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-24",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-26",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-28",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-30",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-32",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-34",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-36",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-38",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page_size=-1 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": "http://<server>/api/v1/pwbunits/?page=2&page_size=-1",
+ "previous": null,
+ "results": [
+  {
+   "unit_name": "unit-00",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-02",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-04",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-06",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-08",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-10",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-12",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-14",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-16",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-18",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-20",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-22",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-24",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-26",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-28",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-30",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-32",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-34",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-36",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-38",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page_size=x as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": "http://<server>/api/v1/pwbunits/?page=2&page_size=x",
+ "previous": null,
+ "results": [
+  {
+   "unit_name": "unit-00",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-02",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-04",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-06",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-08",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-10",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-12",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-14",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-16",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-18",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-20",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-22",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-24",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-26",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-28",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-30",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-32",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-34",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-36",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-38",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page_size=23 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": null,
+ "previous": null,
+ "results": [
+  {
+   "unit_name": "unit-00",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-02",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-04",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-06",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-08",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-10",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-12",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-14",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-16",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-18",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-20",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-22",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-24",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-26",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-28",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-30",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-32",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-34",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-36",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-38",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-40",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-42",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-44",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page=1&page=2 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": null,
+ "previous": "http://<server>/api/v1/pwbunits/",
+ "results": [
+  {
+   "unit_name": "unit-40",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-42",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-44",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page=%202 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "count": 23,
+ "next": null,
+ "previous": "http://<server>/api/v1/pwbunits/",
+ "results": [
+  {
+   "unit_name": "unit-40",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-42",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  },
+  {
+   "unit_name": "unit-44",
+   "first_name": "F",
+   "last_name": "L",
+   "headline": "H",
+   "email": "e@x.com",
+   "phone": null,
+   "location": null,
+   "template": "classic"
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/?page=99999999999999999999999 as owner
+<<< 404
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Invalid page."}
+
+>>> PUT /api/v1/pwbunits/ as owner
+    {}
+<<< 405
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"PUT\" not allowed."}
+

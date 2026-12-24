@@ -1,0 +1,1420 @@
+>>> GET /api/v1/pwbunits/mine/photos/ as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+[]
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"This field is required."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=text
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"This field is required."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@a.txt (text/plain, 1 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"Unsupported format. Use JPEG, PNG, WebP or GIF."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@a.png (, 90 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"Unsupported format. Use JPEG, PNG, WebP or GIF."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@a.png (image/png, 13 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"File is not a valid image."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@a.png (image/png, 0 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"File is not a valid image."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@a.png (image/png, 50 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"File is not a valid image."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@a.png (image/png, 90 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"File is not a valid image."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@a.svg (image/svg+xml, 6 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"Unsupported format. Use JPEG, PNG, WebP or GIF."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    file=@a.png (image/png, 90 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"This field is required."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@a.jpg (image/jpeg, 20 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"File is not a valid image."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    {"image": "x"}
+<<< 415
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Unsupported media type \"application/json\" in request."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    (application/x-www-form-urlencoded) "image=x"
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"This field is required."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@a.png (image/png, 90 bytes)
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"id":1,"image":"http://res.cloudinary.com/democloud/image/upload/v1700000001/PWBUnit_photos_pwb/file1.jpg","is_main":false}
+
+    cloudinary got /v1_1/democloud/image/upload folder=PWBUnit_photos_pwb transformation=c_limit,f_auto,h_1200,q_auto,w_1200 type=upload api_key=1234567890 timestamp=now, signed; file "a.png" 90 bytes 3ff82734
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@a.png (image/png, 90 bytes)
+    is_main=true
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"id":2,"image":"http://res.cloudinary.com/democloud/image/upload/v1700000002/PWBUnit_photos_pwb/file2.jpg","is_main":true}
+
+    cloudinary got /v1_1/democloud/image/upload folder=PWBUnit_photos_pwb transformation=c_limit,f_auto,h_1200,q_auto,w_1200 type=upload api_key=1234567890 timestamp=now, signed; file "a.png" 90 bytes 3ff82734
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@b.jpg (image/jpeg, 597 bytes)
+    is_main=YES
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"id":3,"image":"http://res.cloudinary.com/democloud/image/upload/v1700000003/PWBUnit_photos_pwb/file3.jpg","is_main":true}
+
+    cloudinary got /v1_1/democloud/image/upload folder=PWBUnit_photos_pwb transformation=c_limit,f_auto,h_1200,q_auto,w_1200 type=upload api_key=1234567890 timestamp=now, signed; file "b.jpg" 597 bytes 334182b1
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@ünicode name.gif (image/gif, 41 bytes)
+    is_main=0
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"id":4,"image":"http://res.cloudinary.com/democloud/image/upload/v1700000004/PWBUnit_photos_pwb/file4.jpg","is_main":false}
+
+    cloudinary got /v1_1/democloud/image/upload folder=PWBUnit_photos_pwb transformation=c_limit,f_auto,h_1200,q_auto,w_1200 type=upload api_key=1234567890 timestamp=now, signed; file "ünicode name.gif" 41 bytes fa525d53
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@c.webp (image/webp, 42 bytes)
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"id":5,"image":"http://res.cloudinary.com/democloud/image/upload/v1700000005/PWBUnit_photos_pwb/file5.jpg","is_main":false}
+
+    cloudinary got /v1_1/democloud/image/upload folder=PWBUnit_photos_pwb transformation=c_limit,f_auto,h_1200,q_auto,w_1200 type=upload api_key=1234567890 timestamp=now, signed; file "c.webp" 42 bytes c90cff65
+
+>>> POST /api/v1/pwbunits/mine/photos/ as owner
+    image=@really-a.bmp (image/png, 58 bytes)
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"id":6,"image":"http://res.cloudinary.com/democloud/image/upload/v1700000006/PWBUnit_photos_pwb/file6.jpg","is_main":false}
+
+    cloudinary got /v1_1/democloud/image/upload folder=PWBUnit_photos_pwb transformation=c_limit,f_auto,h_1200,q_auto,w_1200 type=upload api_key=1234567890 timestamp=now, signed; file "really-a.bmp" 58 bytes f939a17e
+
+>>> GET /api/v1/pwbunits/mine/photos/ as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+[
+ {
+  "id": 1,
+  "image": "http://res.cloudinary.com/democloud/image/upload/v1700000001/PWBUnit_photos_pwb/file1.jpg",
+  "is_main": false
+ },
+ {
+  "id": 2,
+  "image": "http://res.cloudinary.com/democloud/image/upload/v1700000002/PWBUnit_photos_pwb/file2.jpg",
+  "is_main": false
+ },
+ {
+  "id": 3,
+  "image": "http://res.cloudinary.com/democloud/image/upload/v1700000003/PWBUnit_photos_pwb/file3.jpg",
+  "is_main": true
+ },
+ {
+  "id": 4,
+  "image": "http://res.cloudinary.com/democloud/image/upload/v1700000004/PWBUnit_photos_pwb/file4.jpg",
+  "is_main": false
+ },
+ {
+  "id": 5,
+  "image": "http://res.cloudinary.com/democloud/image/upload/v1700000005/PWBUnit_photos_pwb/file5.jpg",
+  "is_main": false
+ },
+ {
+  "id": 6,
+  "image": "http://res.cloudinary.com/democloud/image/upload/v1700000006/PWBUnit_photos_pwb/file6.jpg",
+  "is_main": false
+ }
+]
+
+>>> PATCH /api/v1/pwbunits/mine/photos/1/ as owner
+    {"is_main": true}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"id":1,"image":"http://res.cloudinary.com/democloud/image/upload/v1700000001/PWBUnit_photos_pwb/file1.jpg","is_main":true}
+
+>>> PATCH /api/v1/pwbunits/mine/photos/1/ as owner
+    {"is_main": "false"}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"id":1,"image":"http://res.cloudinary.com/democloud/image/upload/v1700000001/PWBUnit_photos_pwb/file1.jpg","is_main":false}
+
+>>> PATCH /api/v1/pwbunits/mine/photos/1/ as owner
+    {"is_main": "nonsense"}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"id":1,"image":"http://res.cloudinary.com/democloud/image/upload/v1700000001/PWBUnit_photos_pwb/file1.jpg","is_main":false}
+
+>>> PATCH /api/v1/pwbunits/mine/photos/1/ as owner
+    {"is_main": 1}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"id":1,"image":"http://res.cloudinary.com/democloud/image/upload/v1700000001/PWBUnit_photos_pwb/file1.jpg","is_main":true}
+
+>>> PATCH /api/v1/pwbunits/mine/photos/1/ as owner
+    {"is_main": null}
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"is_main":"This field is required."}
+
+>>> PATCH /api/v1/pwbunits/mine/photos/1/ as owner
+    {}
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"is_main":"This field is required."}
+
+>>> PATCH /api/v1/pwbunits/mine/photos/1/ as owner
+    {"is_main": "true"}
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"id":1,"image":"http://res.cloudinary.com/democloud/image/upload/v1700000001/PWBUnit_photos_pwb/file1.jpg","is_main":true}
+
+>>> PATCH /api/v1/pwbunits/mine/photos/1/ as owner
+    is_main=true
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"id":1,"image":"http://res.cloudinary.com/democloud/image/upload/v1700000001/PWBUnit_photos_pwb/file1.jpg","is_main":true}
+
+>>> PATCH /api/v1/pwbunits/mine/photos/99/ as owner
+    {"is_main": true}
+<<< 404
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No Photo matches the given query."}
+
+>>> GET /api/v1/pwbunits/mine/photos/1/ as owner
+<<< 405
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"GET\" not allowed."}
+
+>>> DELETE /api/v1/pwbunits/mine/photos/2/ as owner
+<<< 204
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> DELETE /api/v1/pwbunits/mine/photos/2/ as owner
+<<< 404
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No Photo matches the given query."}
+
+=== the résumé
+
+>>> POST /api/v1/pwbunits/mine/pdf-resume/ as owner
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"file":"This field is required."}
+
+>>> POST /api/v1/pwbunits/mine/pdf-resume/ as owner
+    file=@a.png (image/png, 90 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"file":"Only PDF files are accepted."}
+
+>>> POST /api/v1/pwbunits/mine/pdf-resume/ as owner
+    file=@a.pdf (application/pdf, 4 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"file":"File is not a valid PDF."}
+
+>>> POST /api/v1/pwbunits/mine/pdf-resume/ as owner
+    file=@a.pdf (application/pdf, 0 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"file":"File is not a valid PDF."}
+
+>>> POST /api/v1/pwbunits/mine/pdf-resume/ as owner
+    file=@a.pdf (application/pdf, 16 bytes)
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"pdf_resume":"https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000007/PWBUnit_pdf_resumes/file7.pdf"}
+
+    cloudinary got /v1_1/democloud/raw/upload folder=PWBUnit_pdf_resumes transformation= type=upload api_key=1234567890 timestamp=now, signed; file "a.pdf" 16 bytes f339b287
+
+>>> GET /api/v1/pwbunits/mine/ as nobody
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "mine",
+ "first_name": "F",
+ "last_name": "L",
+ "headline": "H",
+ "email": "e@x.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": "https://res.cloudinary.com/democloud/raw/upload/fl_attachment/v1700000007/PWBUnit_pdf_resumes/file7.pdf",
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": null,
+   "field_of_study": null,
+   "location": null,
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "P",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 0
+  }
+ ],
+ "certifications": [
+  {
+   "id": 1,
+   "name": "C",
+   "issuing_organization": "O",
+   "issue_date": null,
+   "expiry_date": null,
+   "credential_id": null,
+   "credential_url": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "awards": [],
+ "custom_sections": [],
+ "photos": [
+  {
+   "id": 1,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000001/PWBUnit_photos_pwb/file1.jpg",
+   "is_main": true
+  },
+  {
+   "id": 3,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000003/PWBUnit_photos_pwb/file3.jpg",
+   "is_main": false
+  },
+  {
+   "id": 4,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000004/PWBUnit_photos_pwb/file4.jpg",
+   "is_main": false
+  },
+  {
+   "id": 5,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000005/PWBUnit_photos_pwb/file5.jpg",
+   "is_main": false
+  },
+  {
+   "id": 6,
+   "image": "http://res.cloudinary.com/democloud/image/upload/v1700000006/PWBUnit_photos_pwb/file6.jpg",
+   "is_main": false
+  }
+ ]
+}
+
+>>> GET /api/v1/pwbunits/mine/pdf-resume/ as owner
+<<< 405
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"GET\" not allowed."}
+
+>>> DELETE /api/v1/pwbunits/mine/pdf-resume/ as owner
+<<< 204
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> DELETE /api/v1/pwbunits/mine/pdf-resume/ as owner
+<<< 204
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+=== education-units
+
+>>> POST /api/v1/pwbunits/mine/education-units/1/image/ as owner
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"This field is required."}
+
+>>> POST /api/v1/pwbunits/mine/education-units/1/image/ as owner
+    image=text
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"This field is required."}
+
+>>> POST /api/v1/pwbunits/mine/education-units/1/image/ as owner
+    image=@a.txt (text/plain, 1 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"Unsupported format. Use JPEG, PNG, WebP or GIF."}
+
+>>> POST /api/v1/pwbunits/mine/education-units/1/image/ as owner
+    image=@a.png (, 90 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"Unsupported format. Use JPEG, PNG, WebP or GIF."}
+
+>>> POST /api/v1/pwbunits/mine/education-units/1/image/ as owner
+    image=@a.png (image/png, 13 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"File is not a valid image."}
+
+>>> POST /api/v1/pwbunits/mine/education-units/1/image/ as owner
+    image=@a.png (image/png, 0 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"File is not a valid image."}
+
+>>> POST /api/v1/pwbunits/mine/education-units/1/image/ as owner
+    image=@a.png (image/png, 90 bytes)
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"http://res.cloudinary.com/democloud/image/upload/v1700000008/pwb_education_unit_images/file8.jpg"}
+
+    cloudinary got /v1_1/democloud/image/upload folder=pwb_education_unit_images transformation=c_limit,f_auto,h_1200,q_auto,w_1200 type=upload api_key=1234567890 timestamp=now, signed; file "a.png" 90 bytes 3ff82734
+
+>>> DELETE /api/v1/pwbunits/mine/education-units/1/image/ as owner
+<<< 204
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/education-units/1/image/ as owner
+    image=@a.png (image/png, 90 bytes)
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"http://res.cloudinary.com/democloud/image/upload/v1700000009/pwb_education_unit_images/file9.jpg"}
+
+    cloudinary got /v1_1/democloud/image/upload folder=pwb_education_unit_images transformation=c_limit,f_auto,h_1200,q_auto,w_1200 type=upload api_key=1234567890 timestamp=now, signed; file "a.png" 90 bytes 3ff82734
+
+>>> POST /api/v1/pwbunits/mine/education-units/2/image/ as owner
+    image=@a.png (image/png, 90 bytes)
+<<< 404
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No EducationUnit matches the given query."}
+
+>>> GET /api/v1/pwbunits/mine/education-units/1/image/ as owner
+<<< 405
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"GET\" not allowed."}
+
+>>> POST /api/v1/pwbunits/mine/education-units/1/image/ as nobody
+    image=@a.png (image/png, 90 bytes)
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> DELETE /api/v1/pwbunits/mine/education-units/1/image/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> POST /api/v1/pwbunits/mine/education-units/1/image/ as other
+    image=@a.png (image/png, 90 bytes)
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> DELETE /api/v1/pwbunits/mine/education-units/1/image/ as other
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+=== portfolio-items
+
+>>> POST /api/v1/pwbunits/mine/portfolio-items/1/image/ as owner
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"This field is required."}
+
+>>> POST /api/v1/pwbunits/mine/portfolio-items/1/image/ as owner
+    image=text
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"This field is required."}
+
+>>> POST /api/v1/pwbunits/mine/portfolio-items/1/image/ as owner
+    image=@a.txt (text/plain, 1 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"Unsupported format. Use JPEG, PNG, WebP or GIF."}
+
+>>> POST /api/v1/pwbunits/mine/portfolio-items/1/image/ as owner
+    image=@a.png (, 90 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"Unsupported format. Use JPEG, PNG, WebP or GIF."}
+
+>>> POST /api/v1/pwbunits/mine/portfolio-items/1/image/ as owner
+    image=@a.png (image/png, 13 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"File is not a valid image."}
+
+>>> POST /api/v1/pwbunits/mine/portfolio-items/1/image/ as owner
+    image=@a.png (image/png, 0 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"File is not a valid image."}
+
+>>> POST /api/v1/pwbunits/mine/portfolio-items/1/image/ as owner
+    image=@a.png (image/png, 90 bytes)
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"http://res.cloudinary.com/democloud/image/upload/v1700000010/pwb_project_images/file10.jpg"}
+
+    cloudinary got /v1_1/democloud/image/upload folder=pwb_project_images transformation=f_auto,q_auto:best type=upload api_key=1234567890 timestamp=now, signed; file "a.png" 90 bytes 3ff82734
+
+>>> DELETE /api/v1/pwbunits/mine/portfolio-items/1/image/ as owner
+<<< 204
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/portfolio-items/1/image/ as owner
+    image=@a.png (image/png, 90 bytes)
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"http://res.cloudinary.com/democloud/image/upload/v1700000011/pwb_project_images/file11.jpg"}
+
+    cloudinary got /v1_1/democloud/image/upload folder=pwb_project_images transformation=f_auto,q_auto:best type=upload api_key=1234567890 timestamp=now, signed; file "a.png" 90 bytes 3ff82734
+
+>>> POST /api/v1/pwbunits/mine/portfolio-items/2/image/ as owner
+    image=@a.png (image/png, 90 bytes)
+<<< 404
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No PortfolioItem matches the given query."}
+
+>>> GET /api/v1/pwbunits/mine/portfolio-items/1/image/ as owner
+<<< 405
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"GET\" not allowed."}
+
+>>> POST /api/v1/pwbunits/mine/portfolio-items/1/image/ as nobody
+    image=@a.png (image/png, 90 bytes)
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> DELETE /api/v1/pwbunits/mine/portfolio-items/1/image/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> POST /api/v1/pwbunits/mine/portfolio-items/1/image/ as other
+    image=@a.png (image/png, 90 bytes)
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> DELETE /api/v1/pwbunits/mine/portfolio-items/1/image/ as other
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+=== certifications
+
+>>> POST /api/v1/pwbunits/mine/certifications/1/image/ as owner
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"This field is required."}
+
+>>> POST /api/v1/pwbunits/mine/certifications/1/image/ as owner
+    image=text
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"This field is required."}
+
+>>> POST /api/v1/pwbunits/mine/certifications/1/image/ as owner
+    image=@a.txt (text/plain, 1 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"Unsupported format. Use JPEG, PNG, WebP or GIF."}
+
+>>> POST /api/v1/pwbunits/mine/certifications/1/image/ as owner
+    image=@a.png (, 90 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"Unsupported format. Use JPEG, PNG, WebP or GIF."}
+
+>>> POST /api/v1/pwbunits/mine/certifications/1/image/ as owner
+    image=@a.png (image/png, 13 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"File is not a valid image."}
+
+>>> POST /api/v1/pwbunits/mine/certifications/1/image/ as owner
+    image=@a.png (image/png, 0 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"File is not a valid image."}
+
+>>> POST /api/v1/pwbunits/mine/certifications/1/image/ as owner
+    image=@a.png (image/png, 90 bytes)
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"http://res.cloudinary.com/democloud/image/upload/v1700000012/pwb_certification_images/file12.jpg"}
+
+    cloudinary got /v1_1/democloud/image/upload folder=pwb_certification_images transformation=f_auto,q_auto:best type=upload api_key=1234567890 timestamp=now, signed; file "a.png" 90 bytes 3ff82734
+
+>>> DELETE /api/v1/pwbunits/mine/certifications/1/image/ as owner
+<<< 204
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/certifications/1/image/ as owner
+    image=@a.png (image/png, 90 bytes)
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"image":"http://res.cloudinary.com/democloud/image/upload/v1700000013/pwb_certification_images/file13.jpg"}
+
+    cloudinary got /v1_1/democloud/image/upload folder=pwb_certification_images transformation=f_auto,q_auto:best type=upload api_key=1234567890 timestamp=now, signed; file "a.png" 90 bytes 3ff82734
+
+>>> POST /api/v1/pwbunits/mine/certifications/2/image/ as owner
+    image=@a.png (image/png, 90 bytes)
+<<< 404
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No Certification matches the given query."}
+
+>>> GET /api/v1/pwbunits/mine/certifications/1/image/ as owner
+<<< 405
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"GET\" not allowed."}
+
+>>> POST /api/v1/pwbunits/mine/certifications/1/image/ as nobody
+    image=@a.png (image/png, 90 bytes)
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> DELETE /api/v1/pwbunits/mine/certifications/1/image/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> POST /api/v1/pwbunits/mine/certifications/1/image/ as other
+    image=@a.png (image/png, 90 bytes)
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> DELETE /api/v1/pwbunits/mine/certifications/1/image/ as other
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+=== somebody else
+
+>>> GET /api/v1/pwbunits/mine/photos/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as nobody
+    image=@a.png (image/png, 90 bytes)
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> PATCH /api/v1/pwbunits/mine/photos/1/ as nobody
+    {}
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> DELETE /api/v1/pwbunits/mine/photos/1/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> POST /api/v1/pwbunits/mine/pdf-resume/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> DELETE /api/v1/pwbunits/mine/pdf-resume/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> GET /api/v1/pwbunits/mine/photos/ as other
+<<< 403
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as other
+    image=@a.png (image/png, 90 bytes)
+<<< 403
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> PATCH /api/v1/pwbunits/mine/photos/1/ as other
+    {}
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> DELETE /api/v1/pwbunits/mine/photos/1/ as other
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> POST /api/v1/pwbunits/mine/pdf-resume/ as other
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> DELETE /api/v1/pwbunits/mine/pdf-resume/ as other
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> GET /api/v1/pwbunits/mine/photos/ as admin
+<<< 403
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> POST /api/v1/pwbunits/mine/photos/ as admin
+    image=@a.png (image/png, 90 bytes)
+<<< 403
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> PATCH /api/v1/pwbunits/mine/photos/1/ as admin
+    {}
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> DELETE /api/v1/pwbunits/mine/photos/1/ as admin
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> POST /api/v1/pwbunits/mine/pdf-resume/ as admin
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> DELETE /api/v1/pwbunits/mine/pdf-resume/ as admin
+<<< 403
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> GET /api/v1/pwbunits/missing/photos/ as owner
+<<< 404
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No PWBUnit matches the given query."}
+
+>>> POST /api/v1/pwbunits/missing/pdf-resume/ as owner
+<<< 404
+    Content-Type: application/json
+    Allow: DELETE, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No PWBUnit matches the given query."}
+
++++ pwb_photo
+    {"id": 1, "image": "image/upload/v1700000001/PWBUnit_photos_pwb/file1.jpg", "is_main": true, "pwb_unit_id": 1}
+    {"id": 3, "image": "image/upload/v1700000003/PWBUnit_photos_pwb/file3.jpg", "is_main": false, "pwb_unit_id": 1}
+    {"id": 4, "image": "image/upload/v1700000004/PWBUnit_photos_pwb/file4.jpg", "is_main": false, "pwb_unit_id": 1}
+    {"id": 5, "image": "image/upload/v1700000005/PWBUnit_photos_pwb/file5.jpg", "is_main": false, "pwb_unit_id": 1}
+    {"id": 6, "image": "image/upload/v1700000006/PWBUnit_photos_pwb/file6.jpg", "is_main": false, "pwb_unit_id": 1}
+
++++ pwb_pwbunit
+    {"id": 1, "about": null, "email": "e@x.com", "phone": null, "headline": "H", "location": null, "owner_id": 1, "template": "classic", "last_name": "L", "unit_name": "mine", "first_name": "F", "pdf_resume": null}
+    {"id": 2, "about": null, "email": "e@x.com", "phone": null, "headline": "H", "location": null, "owner_id": 2, "template": "classic", "last_name": "L", "unit_name": "bobs", "first_name": "F", "pdf_resume": null}
+
++++ pwb_educationunit
+    {"id": 1, "image": "image/upload/v1700000009/pwb_education_unit_images/file9.jpg", "order": 0, "degree": null, "to_date": null, "location": null, "from_date": "2020-01-01", "description": null, "institution": "MIT", "pwb_unit_id": 1, "field_of_study": null}
+    {"id": 2, "image": null, "order": 0, "degree": null, "to_date": null, "location": null, "from_date": "2020-01-01", "description": null, "institution": "MIT", "pwb_unit_id": 2, "field_of_study": null}
+
++++ pwb_portfolioitem
+    {"id": 1, "date": null, "image": "image/upload/v1700000011/pwb_project_images/file11.jpg", "order": 0, "title": "P", "category": null, "description": null, "pwb_unit_id": 1}
+    {"id": 2, "date": null, "image": null, "order": 0, "title": "P", "category": null, "description": null, "pwb_unit_id": 2}
+
++++ pwb_certification
+    {"id": 1, "name": "C", "image": "image/upload/v1700000013/pwb_certification_images/file13.jpg", "order": 0, "issue_date": null, "expiry_date": null, "pwb_unit_id": 1, "credential_id": null, "credential_url": null, "issuing_organization": "O"}
+    {"id": 2, "name": "C", "image": null, "order": 0, "issue_date": null, "expiry_date": null, "pwb_unit_id": 2, "credential_id": null, "credential_url": null, "issuing_organization": "O"}
+

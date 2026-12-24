@@ -1,0 +1,423 @@
+>>> GET /api/v1/user/api-key/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> POST /api/v1/user/api-key/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> DELETE /api/v1/user/api-key/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> PUT /api/v1/user/api-key/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> GET /api/v1/user/api-key/ as owner
+<<< 404
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No API credentials found."}
+
+>>> DELETE /api/v1/user/api-key/ as owner
+<<< 404
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No API credentials found."}
+
+>>> POST /api/v1/user/api-key/rotate/ as owner
+<<< 404
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No API credentials found."}
+
+>>> POST /api/v1/user/api-key/ as owner
+<<< 201
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"key":"<40 hex digits>","secret":"<40 hex digits>","created_at":"<timeZ>"}
+
+>>> POST /api/v1/user/api-key/ as owner
+<<< 409
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Active credentials already exist. DELETE to revoke, or POST to /rotate/ to refresh the secret."}
+
+>>> GET /api/v1/user/api-key/ as owner
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"key":"<40 hex digits>","created_at":"<timeZ>","is_active":true}
+
+=== right
+
+>>> GET /api/v1/user/my-info/ as nobody with a key
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Olivia",
+ "last_name": "Owner",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
+=== right again
+
+>>> GET /api/v1/user/my-info/ as nobody with a key
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Olivia",
+ "last_name": "Owner",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
+=== wrong secret
+
+>>> GET /api/v1/user/my-info/ as nobody with a key
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Invalid API secret."}
+
+=== wrong secret again
+
+>>> GET /api/v1/user/my-info/ as nobody with a key
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Invalid API secret."}
+
+=== wrong key
+
+>>> GET /api/v1/user/my-info/ as nobody with a key
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Invalid API key."}
+
+=== only the key
+
+>>> GET /api/v1/user/my-info/ as nobody with a key
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Both X-Api-Key and X-Api-Secret headers are required."}
+
+=== only the secret
+
+>>> GET /api/v1/user/my-info/ as nobody with a key
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Both X-Api-Key and X-Api-Secret headers are required."}
+
+=== a good token and a bad key
+
+>>> GET /api/v1/user/my-info/ as owner with a key
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Olivia",
+ "last_name": "Owner",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
+=== a bad token and a good key
+
+>>> GET /api/v1/user/my-info/ as a token with a key
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token is invalid"}]}
+
+>>> GET /api/v1/ping/ as nobody with a key
+<<< 401
+    Content-Type: application/json
+    Allow: GET, OPTIONS
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Invalid API secret."}
+
+>>> POST /api/v1/user/api-key/rotate/ as owner
+<<< 200
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"key":"<40 hex digits>","secret":"<40 hex digits>","created_at":"<timeZ>"}
+
+=== the old secret
+
+>>> GET /api/v1/user/my-info/ as nobody with a key
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Invalid API secret."}
+
+=== the new secret
+
+>>> GET /api/v1/user/my-info/ as nobody with a key
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Olivia",
+ "last_name": "Owner",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
+>>> POST /api/v1/pwbunits/ as nobody with a key
+    {"unit_name": "by-key", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com"}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "by-key",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+=== switched off
+
+>>> GET /api/v1/user/my-info/ as nobody with a key
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Invalid API key."}
+
+=== the user is inactive
+
+>>> GET /api/v1/user/my-info/ as nobody with a key
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Olivia",
+ "last_name": "Owner",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
++++ user_apicredential
+    {"id": 1, "key": "<40 hex digits>", "user_id": 1, "is_active": true, "created_at": "<time+00:00>", "secret_hash": "<hash of 1200000 rounds>"}
+
+>>> DELETE /api/v1/user/api-key/ as owner
+<<< 204
+    Allow: DELETE, GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+=== deleted
+
+>>> GET /api/v1/user/my-info/ as nobody with a key
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Invalid API key."}
+

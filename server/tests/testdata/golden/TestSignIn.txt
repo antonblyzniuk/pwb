@@ -1,0 +1,562 @@
+>>> GET /api/v1/user/my-info/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> GET /api/v1/user/my-info/ as inactive
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"User is inactive","code":"user_inactive"}
+
+>>> GET /api/v1/user/my-info/ as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Olivia",
+ "last_name": "Owner",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
+>>> GET /api/v1/user/my-info/ as nobody
+    Authorization: Bearer
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authorization header must contain two space-delimited values","code":"bad_authorization_header"}
+
+>>> GET /api/v1/user/my-info/ as nobody
+    Authorization: Bearer a b
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authorization header must contain two space-delimited values","code":"bad_authorization_header"}
+
+>>> GET /api/v1/user/my-info/ as nobody
+    Authorization: Bearer abc
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token is invalid"}]}
+
+>>> GET /api/v1/user/my-info/ as nobody
+    Authorization: Bearer a.b.c
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token is invalid"}]}
+
+>>> GET /api/v1/user/my-info/ as nobody
+    Authorization: bearer <jwt>
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> GET /api/v1/user/my-info/ as nobody
+    Authorization: Basic abc
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> GET /api/v1/user/my-info/ as nobody
+    Authorization: Token x
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> GET /api/v1/user/my-info/ as nobody
+    Authorization:  
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+=== expired
+
+>>> GET /api/v1/user/my-info/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token is expired"}]}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token is expired","code":"token_not_valid"}
+
+=== a refresh token
+
+>>> GET /api/v1/user/my-info/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token has wrong type"}]}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 200
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "access": "<jwt>"
+}
+
+=== somebody who doesn't exist
+
+>>> GET /api/v1/user/my-info/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"User not found","code":"user_not_found"}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token has wrong type","code":"token_not_valid"}
+
+=== another secret
+
+>>> GET /api/v1/user/my-info/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token is invalid"}]}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token is invalid","code":"token_not_valid"}
+
+=== another algorithm
+
+>>> GET /api/v1/user/my-info/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token is invalid"}]}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token is invalid","code":"token_not_valid"}
+
+=== no algorithm
+
+>>> GET /api/v1/user/my-info/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token is invalid"}]}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token is invalid","code":"token_not_valid"}
+
+=== a number as the user
+
+>>> GET /api/v1/user/my-info/ as a token
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": "owner@example.com",
+ "first_name": "Olivia",
+ "last_name": "Owner",
+ "is_staff": false,
+ "is_superuser": false,
+ "last_login": null,
+ "date_joined": "<the seeded time>Z",
+ "profile_picture": null,
+ "plan": "pro_plus"
+}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token has wrong type","code":"token_not_valid"}
+
+=== no user
+
+>>> GET /api/v1/user/my-info/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token contained no recognizable user identification","code":"token_not_valid"}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token has wrong type","code":"token_not_valid"}
+
+=== no type
+
+>>> GET /api/v1/user/my-info/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token has no type"}]}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token has no type","code":"token_not_valid"}
+
+=== no id
+
+>>> GET /api/v1/user/my-info/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token has no id"}]}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token has no id","code":"token_not_valid"}
+
+=== no expiry
+
+>>> GET /api/v1/user/my-info/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token has no 'exp' claim"}]}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token has no 'exp' claim","code":"token_not_valid"}
+
+=== issued in the future
+
+>>> GET /api/v1/user/my-info/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token is invalid"}]}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token is invalid","code":"token_not_valid"}
+
+=== a refresh token of an inactive user
+
+>>> GET /api/v1/user/my-info/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, PATCH
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token has wrong type"}]}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No active account found for the given token."}
+
+=== a bad token matters on public addresses, too
+
+>>> GET /api/v1/ping/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: GET, OPTIONS
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token is invalid"}]}
+
+>>> GET /api/v1/pwbunits/missing/ as a token
+<<< 401
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token is invalid"}]}
+
+>>> POST /api/v1/token/ as a token
+    {"email": "owner@example.com", "password": "x"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No active account found with the given credentials"}
+
+>>> POST /api/v1/pwbunits/missing/track/ as a token
+    {}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Given token not valid for any token type","code":"token_not_valid","messages":[{"token_class":"AccessToken","token_type":"access","message":"Token is invalid"}]}
+

@@ -1,0 +1,278 @@
+>>> GET /api/v1/ping/ as nobody
+<<< 200
+    Content-Type: application/json
+    Allow: GET, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"ping":"pong"}
+
+>>> HEAD /api/v1/ping/ as nobody
+<<< 405
+    Content-Type: application/json
+    Allow: GET, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/ping/ as nobody
+<<< 405
+    Content-Type: application/json
+    Allow: GET, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"POST\" not allowed."}
+
+>>> PUT /api/v1/ping/ as nobody
+<<< 405
+    Content-Type: application/json
+    Allow: GET, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"PUT\" not allowed."}
+
+>>> DELETE /api/v1/ping/ as nobody
+<<< 405
+    Content-Type: application/json
+    Allow: GET, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"DELETE\" not allowed."}
+
+>>> GET /api/v1/ping/ as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"ping":"pong"}
+
+=== not found, and addresses without the slash at the end
+
+>>> GET /api/v1/nothing/ as nobody
+<<< 404
+    Content-Type: text/html; charset=utf-8
+    Vary: origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Not Found</title>
+</head>
+<body>
+  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>
+</body>
+</html>
+
+
+>>> GET /api/v1/nothing as nobody
+<<< 404
+    Content-Type: text/html; charset=utf-8
+    Vary: origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Not Found</title>
+</head>
+<body>
+  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>
+</body>
+</html>
+
+
+>>> GET /api/v1/ping as nobody
+<<< 301
+    Content-Type: text/html; charset=utf-8
+    Location: /api/v1/ping/
+    Vary: origin
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> GET /api/v1/ping?a=1&b=%20 as nobody
+<<< 301
+    Content-Type: text/html; charset=utf-8
+    Location: /api/v1/ping/?a=1&b=%20
+    Vary: origin
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/token as nobody
+    {}
+<<< 301
+    Content-Type: text/html; charset=utf-8
+    Location: /api/v1/token/
+    Vary: origin
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> GET /api/v1/pwbunits/john-doe as nobody
+<<< 301
+    Content-Type: text/html; charset=utf-8
+    Location: /api/v1/pwbunits/john-doe/
+    Vary: origin
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> GET /nothing/ as nobody
+<<< 404
+    Content-Type: text/html; charset=utf-8
+    Vary: origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Not Found</title>
+</head>
+<body>
+  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>
+</body>
+</html>
+
+
+>>> GET /api/v1/pwbunits/with%20space/photos/ as nobody
+<<< 404
+    Content-Type: text/html; charset=utf-8
+    Vary: origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Not Found</title>
+</head>
+<body>
+  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>
+</body>
+</html>
+
+
+>>> GET /api/v1/pwbunits/x/photos/abc/ as nobody
+<<< 404
+    Content-Type: text/html; charset=utf-8
+    Vary: origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Not Found</title>
+</head>
+<body>
+  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>
+</body>
+</html>
+
+
+=== the browser's question before a request from another origin
+
+>>> OPTIONS /api/v1/token/ as nobody
+    Origin: https://www.example.org
+    Access-Control-Request-Method: POST
+    Access-Control-Request-Headers: content-type
+<<< 200
+    Content-Type: text/html; charset=utf-8
+    Vary: origin
+    Access-Control-Allow-Origin: *
+    Access-Control-Allow-Headers: accept, authorization, content-type, user-agent, x-csrftoken, x-requested-with
+    Access-Control-Allow-Methods: DELETE, GET, OPTIONS, PATCH, POST, PUT
+    Access-Control-Max-Age: 86400
+
+>>> OPTIONS /api/v1/nothing/ as nobody
+    Origin: https://www.example.org
+    Access-Control-Request-Method: POST
+    Access-Control-Request-Headers: content-type
+<<< 200
+    Content-Type: text/html; charset=utf-8
+    Vary: origin
+    Access-Control-Allow-Origin: *
+    Access-Control-Allow-Headers: accept, authorization, content-type, user-agent, x-csrftoken, x-requested-with
+    Access-Control-Allow-Methods: DELETE, GET, OPTIONS, PATCH, POST, PUT
+    Access-Control-Max-Age: 86400
+
+>>> GET /api/v1/ping/ as nobody
+    Origin: https://www.example.org
+<<< 200
+    Content-Type: application/json
+    Allow: GET, OPTIONS
+    Vary: Accept, origin
+    Access-Control-Allow-Origin: *
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"ping":"pong"}
+
+>>> GET /api/v1/nothing/ as nobody
+    Origin: https://www.example.org
+<<< 404
+    Content-Type: text/html; charset=utf-8
+    Vary: origin
+    Access-Control-Allow-Origin: *
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Not Found</title>
+</head>
+<body>
+  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>
+</body>
+</html>
+
+
+>>> GET /api/v1/pwbunits/missing/ as nobody
+    Origin: https://www.example.org
+<<< 404
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    Access-Control-Allow-Origin: *
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No PWBUnit matches the given query."}
+

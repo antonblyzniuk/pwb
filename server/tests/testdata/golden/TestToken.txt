@@ -1,0 +1,620 @@
+>>> POST /api/v1/token/ as nobody
+    {"email": "owner@example.com", "password": "StrongPass1!"}
+<<< 200
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "refresh": "<jwt>",
+ "access": "<jwt>"
+}
+
+>>> POST /api/v1/token/ as nobody
+    {"email": "owner@example.com", "password": " StrongPass1! "}
+<<< 200
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "refresh": "<jwt>",
+ "access": "<jwt>"
+}
+
+>>> POST /api/v1/token/ as nobody
+    {"email": "OWNER@example.com", "password": "StrongPass1!"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No active account found with the given credentials"}
+
+>>> POST /api/v1/token/ as nobody
+    {"email": "owner@example.com", "password": "wrong"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No active account found with the given credentials"}
+
+>>> POST /api/v1/token/ as nobody
+    {"email": "nobody@example.com", "password": "wrong"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No active account found with the given credentials"}
+
+>>> POST /api/v1/token/ as nobody
+    {"email": "inactive@example.com", "password": "StrongPass1!"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No active account found with the given credentials"}
+
+>>> POST /api/v1/token/ as nobody
+    {}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"email":["This field is required."],"password":["This field is required."]}
+
+>>> POST /api/v1/token/ as nobody
+    {"email": "", "password": ""}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"email":["This field may not be blank."],"password":["This field may not be blank."]}
+
+>>> POST /api/v1/token/ as nobody
+    {"email": null, "password": null}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"email":["This field may not be null."],"password":["This field may not be null."]}
+
+>>> POST /api/v1/token/ as nobody
+    {"email": 5, "password": true}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"password":["Not a valid string."]}
+
+>>> POST /api/v1/token/ as nobody
+    {"email": ["a"], "password": {"a": 1}}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"email":["Not a valid string."],"password":["Not a valid string."]}
+
+>>> POST /api/v1/token/ as nobody
+    []
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"non_field_errors":["Invalid data. Expected a dictionary, but got list."]}
+
+>>> POST /api/v1/token/ as nobody
+    [1]
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"non_field_errors":["Invalid data. Expected a dictionary, but got list."]}
+
+>>> POST /api/v1/token/ as nobody
+    "text"
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"non_field_errors":["Invalid data. Expected a dictionary, but got str."]}
+
+>>> POST /api/v1/token/ as nobody
+    5
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"non_field_errors":["Invalid data. Expected a dictionary, but got int."]}
+
+>>> POST /api/v1/token/ as nobody
+    null
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"non_field_errors":["No data provided"]}
+
+>>> POST /api/v1/token/ as nobody
+    
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"email":["This field is required."],"password":["This field is required."]}
+
+>>> POST /api/v1/token/ as nobody
+    {
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+
+>>> POST /api/v1/token/ as nobody
+    {"a"
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Expecting ':' delimiter: line 1 column 5 (char 4)"}
+
+>>> POST /api/v1/token/ as nobody
+    {"a": }
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Expecting value: line 1 column 7 (char 6)"}
+
+>>> POST /api/v1/token/ as nobody
+    {"a": 1,}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Expecting property name enclosed in double quotes: line 1 column 9 (char 8)"}
+
+>>> POST /api/v1/token/ as nobody
+    {a: 1}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+
+>>> POST /api/v1/token/ as nobody
+    {"a": 1} x
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Extra data: line 1 column 10 (char 9)"}
+
+>>> POST /api/v1/token/ as nobody
+    {"a": tru}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Expecting value: line 1 column 7 (char 6)"}
+
+>>> POST /api/v1/token/ as nobody
+    {"a": NaN}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Out of range float values are not JSON compliant: 'NaN'"}
+
+>>> POST /api/v1/token/ as nobody
+    {"a": "b
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Unterminated string starting at: line 1 column 7 (char 6)"}
+
+>>> POST /api/v1/token/ as nobody
+    {"a": "\x"}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Invalid \\escape: line 1 column 8 (char 7)"}
+
+>>> POST /api/v1/token/ as nobody
+    {"a": "
+"}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Invalid control character at: line 1 column 8 (char 7)"}
+
+>>> POST /api/v1/token/ as nobody
+    [1, 2
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Expecting ',' delimiter: line 1 column 6 (char 5)"}
+
+>>> POST /api/v1/token/ as nobody
+    {"a" 1}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Expecting ':' delimiter: line 1 column 6 (char 5)"}
+
+>>> POST /api/v1/token/ as nobody
+    {"a": 1 "b": 2}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Expecting ',' delimiter: line 1 column 9 (char 8)"}
+
+>>> POST /api/v1/token/ as nobody
+    [1 2]
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Expecting ',' delimiter: line 1 column 4 (char 3)"}
+
+>>> POST /api/v1/token/ as nobody
+    ÿ
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"}
+
+>>> POST /api/v1/token/ as nobody
+    {"email": "a\u0000b", "password": "x"}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"email":["Null characters are not allowed."]}
+
+>>> GET /api/v1/token/ as nobody
+<<< 405
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"GET\" not allowed."}
+
+>>> POST /api/v1/token/ as nobody
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"email":["This field is required."],"password":["This field is required."]}
+
+>>> POST /api/v1/token/ as nobody
+    (text/plain) "hello"
+<<< 415
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Unsupported media type \"text/plain\" in request."}
+
+>>> POST /api/v1/token/ as nobody
+    (application/x-www-form-urlencoded) "email=owner%40example.com&password=StrongPass1%21"
+<<< 200
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "refresh": "<jwt>",
+ "access": "<jwt>"
+}
+
+>>> POST /api/v1/token/ as nobody
+    (application/x-www-form-urlencoded) "email=&password="
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"email":["This field may not be blank."],"password":["This field may not be blank."]}
+
+>>> POST /api/v1/token/ as nobody
+    email=owner@example.com
+    password=StrongPass1!
+<<< 200
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "refresh": "<jwt>",
+ "access": "<jwt>"
+}
+
+>>> POST /api/v1/token/ as nobody
+    (multipart/form-data) "x"
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Multipart form parse error - Invalid boundary in multipart: None"}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh":"<jwt>"}
+<<< 200
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "access": "<jwt>"
+}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"refresh":["This field is required."]}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh": ""}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"refresh":["This field may not be blank."]}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh": null}
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"refresh":["This field may not be null."]}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh": "abc"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token is invalid","code":"token_not_valid"}
+
+>>> POST /api/v1/token/refresh/ as nobody
+    {"refresh": 5}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Token is invalid","code":"token_not_valid"}
+
+=== an old hash is renewed when its owner signs in
+
+>>> POST /api/v1/token/ as nobody
+    {"email": "other@example.com", "password": "nope"}
+<<< 401
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No active account found with the given credentials"}
+
+>>> POST /api/v1/token/ as nobody
+    {"email": "other@example.com", "password": "StrongPass1!"}
+<<< 200
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "refresh": "<jwt>",
+ "access": "<jwt>"
+}
+
++++ user_user
+    {"id": 1, "plan": "pro_plus", "email": "owner@example.com", "is_staff": false, "password": "<hash of 1200000 rounds>", "is_active": true, "last_name": "Owner", "first_name": "Olivia", "last_login": null, "date_joined": "<the seeded time>+00:00", "is_superuser": false, "profile_picture": null}
+    {"id": 2, "plan": "free", "email": "other@example.com", "is_staff": false, "password": "<hash of 1200000 rounds>", "is_active": true, "last_name": "Other", "first_name": "Bob", "last_login": null, "date_joined": "<the seeded time>+00:00", "is_superuser": false, "profile_picture": null}
+    {"id": 3, "plan": "owner", "email": "admin@example.com", "is_staff": true, "password": "<hash of 1200000 rounds>", "is_active": true, "last_name": "Admin", "first_name": "Ada", "last_login": null, "date_joined": "<the seeded time>+00:00", "is_superuser": true, "profile_picture": null}
+    {"id": 4, "plan": "free", "email": "inactive@example.com", "is_staff": false, "password": "<hash of 1200000 rounds>", "is_active": false, "last_name": "Active", "first_name": "Ina", "last_login": null, "date_joined": "<the seeded time>+00:00", "is_superuser": false, "profile_picture": null}
+
