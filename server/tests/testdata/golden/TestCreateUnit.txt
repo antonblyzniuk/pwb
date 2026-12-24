@@ -1,0 +1,553 @@
+>>> POST /api/v1/pwbunits/ as nobody
+    {"unit_name": "john-doe", "first_name": "John", "last_name": "Doe", "headline": "Software Engineer <b>&amp; more</b> \u2028 \ud83d\ude00",
+ "email": "john@example.com", "phone": "+1234567890", "location": "New York", "about": "About me\nsecond line", "template": "modern",
+ "skills": [{"name": "Python", "category": "Backend", "level": "Expert", "order": 2}, {"name": "Go", "category": null, "level":… (1991 bytes)
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> POST /api/v1/pwbunits/ as owner
+    {"unit_name": "john-doe", "first_name": "John", "last_name": "Doe", "headline": "Software Engineer <b>&amp; more</b> \u2028 \ud83d\ude00",
+ "email": "john@example.com", "phone": "+1234567890", "location": "New York", "about": "About me\nsecond line", "template": "modern",
+ "skills": [{"name": "Python", "category": "Backend", "level": "Expert", "order": 2}, {"name": "Go", "category": null, "level":… (1991 bytes)
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "John",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": null,
+ "skills": [
+  {
+   "name": "SQL",
+   "category": null,
+   "level": null,
+   "order": 0
+  },
+  {
+   "name": "Go",
+   "category": null,
+   "level": null,
+   "order": 1
+  },
+  {
+   "name": "Python",
+   "category": "Backend",
+   "level": "Expert",
+   "order": 2
+  }
+ ],
+ "links": [
+  {
+   "name": "GitHub",
+   "url": "https://github.com/johndoe"
+  },
+  {
+   "name": "ftp",
+   "url": "ftp://files.example.com/a?b=c&d=e"
+  }
+ ],
+ "languages": [
+  {
+   "name": "English",
+   "level": "Native"
+  },
+  {
+   "name": "German",
+   "level": "B2 Upper-Intermediate"
+  }
+ ],
+ "experience_units": [
+  {
+   "id": 1,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "My App",
+   "category": "Web",
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": null,
+   "links": [
+    {
+     "name": "Live",
+     "url": "https://myapp.example.com"
+    },
+    {
+     "name": "Code",
+     "url": "https://code.example.com"
+    }
+   ],
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "No links",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 3
+  }
+ ],
+ "certifications": [
+  {
+   "id": 1,
+   "name": "AWS Certified",
+   "issuing_organization": "Amazon",
+   "issue_date": "2022-01-01",
+   "expiry_date": "2025-01-01",
+   "credential_id": "X1",
+   "credential_url": "https://aws.example.com/x",
+   "image": null,
+   "order": 0
+  }
+ ],
+ "awards": [
+  {
+   "title": "Best Dev",
+   "issuer": "DevConf",
+   "date": "2023-06-01",
+   "description": null,
+   "order": 0
+  }
+ ],
+ "custom_sections": [
+  {
+   "title": "Empty",
+   "order": 0,
+   "items": []
+  },
+  {
+   "title": "Publications",
+   "order": 1,
+   "items": [
+    {
+     "title": "Other",
+     "subtitle": null,
+     "from_date": "2020-01-01",
+     "to_date": "2021-01-01",
+     "description": "d",
+     "url": "https://x.example.com",
+     "order": 0
+    },
+    {
+     "title": "My Paper",
+     "subtitle": "Journal",
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 1
+    }
+   ]
+  }
+ ],
+ "photos": []
+}
+
+>>> GET /api/v1/pwbunits/john-doe/ as nobody
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "john-doe",
+ "first_name": "John",
+ "last_name": "Doe",
+ "headline": "Software Engineer <b>&amp; more</b> \u2028 😀",
+ "email": "john@example.com",
+ "phone": "+1234567890",
+ "location": "New York",
+ "about": "About me\nsecond line",
+ "template": "modern",
+ "pdf_resume": null,
+ "skills": [
+  {
+   "name": "SQL",
+   "category": null,
+   "level": null,
+   "order": 0
+  },
+  {
+   "name": "Go",
+   "category": null,
+   "level": null,
+   "order": 1
+  },
+  {
+   "name": "Python",
+   "category": "Backend",
+   "level": "Expert",
+   "order": 2
+  }
+ ],
+ "links": [
+  {
+   "name": "GitHub",
+   "url": "https://github.com/johndoe"
+  },
+  {
+   "name": "ftp",
+   "url": "ftp://files.example.com/a?b=c&d=e"
+  }
+ ],
+ "languages": [
+  {
+   "name": "English",
+   "level": "Native"
+  },
+  {
+   "name": "German",
+   "level": "B2 Upper-Intermediate"
+  }
+ ],
+ "experience_units": [
+  {
+   "id": 1,
+   "title": "Senior Engineer",
+   "organization": "Acme Corp",
+   "location": "NY",
+   "description": "Built things",
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "Junior",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2018-01-01",
+   "to_date": "2019-01-01",
+   "order": 1
+  }
+ ],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "MIT",
+   "degree": "BSc",
+   "field_of_study": "CS",
+   "location": null,
+   "from_date": "2015-09-01",
+   "to_date": "2019-06-01",
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "My App",
+   "category": "Web",
+   "description": "A web app",
+   "date": "2023-05-01",
+   "image": null,
+   "links": [
+    {
+     "name": "Live",
+     "url": "https://myapp.example.com"
+    },
+    {
+     "name": "Code",
+     "url": "https://code.example.com"
+    }
+   ],
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "No links",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 3
+  }
+ ],
+ "certifications": [
+  {
+   "id": 1,
+   "name": "AWS Certified",
+   "issuing_organization": "Amazon",
+   "issue_date": "2022-01-01",
+   "expiry_date": "2025-01-01",
+   "credential_id": "X1",
+   "credential_url": "https://aws.example.com/x",
+   "image": null,
+   "order": 0
+  }
+ ],
+ "awards": [
+  {
+   "title": "Best Dev",
+   "issuer": "DevConf",
+   "date": "2023-06-01",
+   "description": null,
+   "order": 0
+  }
+ ],
+ "custom_sections": [
+  {
+   "title": "Empty",
+   "order": 0,
+   "items": []
+  },
+  {
+   "title": "Publications",
+   "order": 1,
+   "items": [
+    {
+     "title": "Other",
+     "subtitle": null,
+     "from_date": "2020-01-01",
+     "to_date": "2021-01-01",
+     "description": "d",
+     "url": "https://x.example.com",
+     "order": 0
+    },
+    {
+     "title": "My Paper",
+     "subtitle": "Journal",
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": null,
+     "order": 1
+    }
+   ]
+  }
+ ],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as owner
+    {"unit_name": "john-doe", "first_name": "John", "last_name": "Doe", "headline": "Software Engineer <b>&amp; more</b> \u2028 \ud83d\ude00",
+ "email": "john@example.com", "phone": "+1234567890", "location": "New York", "about": "About me\nsecond line", "template": "modern",
+ "skills": [{"name": "Python", "category": "Backend", "level": "Expert", "order": 2}, {"name": "Go", "category": null, "level":… (1991 bytes)
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"unit_name":["pwb unit with this unit name already exists."]}
+
+>>> POST /api/v1/pwbunits/ as owner
+    {"unit_name": "minimal-unit", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com"}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "minimal-unit",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+=== the plan's limit
+
+>>> POST /api/v1/pwbunits/ as other
+    {"unit_name": "bobs", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com"}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "bobs",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as other
+    {"unit_name": "bobs-second", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com"}
+<<< 403
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Your Free plan allows up to 1 PWBUnit(s). Contact upgrade@example.com to upgrade."}
+
+>>> POST /api/v1/pwbunits/ as other
+    {"unit_name": "bobs", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com"}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"unit_name":["pwb unit with this unit name already exists."]}
+
+>>> POST /api/v1/pwbunits/ as other
+    {}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"unit_name":["This field is required."],"first_name":["This field is required."],"last_name":["This field is required."],"headline":["This field is required."],"email":["This field is required."]}
+
++++ pwb_pwbunit
+    {"id": 1, "about": "About me\nsecond line", "email": "john@example.com", "phone": "+1234567890", "headline": "Software Engineer <b>&amp; more</b>   😀", "location": "New York", "owner_id": 1, "template": "modern", "last_name": "Doe", "unit_name": "john-doe", "first_name": "John", "pdf_resume": null}
+    {"id": 2, "about": null, "email": "a@b.com", "phone": null, "headline": "H", "location": null, "owner_id": 1, "template": "classic", "last_name": "B", "unit_name": "minimal-unit", "first_name": "A", "pdf_resume": null}
+    {"id": 3, "about": null, "email": "a@b.com", "phone": null, "headline": "H", "location": null, "owner_id": 2, "template": "classic", "last_name": "B", "unit_name": "bobs", "first_name": "A", "pdf_resume": null}
+
++++ pwb_skill
+    {"id": 1, "name": "Python", "level": "Expert", "order": 2, "category": "Backend", "pwb_unit_id": 1}
+    {"id": 2, "name": "Go", "level": null, "order": 1, "category": null, "pwb_unit_id": 1}
+    {"id": 3, "name": "SQL", "level": null, "order": 0, "category": null, "pwb_unit_id": 1}
+
++++ pwb_link
+    {"id": 1, "url": "https://github.com/johndoe", "name": "GitHub", "pwb_unit_id": 1}
+    {"id": 2, "url": "ftp://files.example.com/a?b=c&d=e", "name": "ftp", "pwb_unit_id": 1}
+
++++ pwb_language
+    {"id": 1, "name": "English", "level": "Native", "pwb_unit_id": 1}
+    {"id": 2, "name": "German", "level": "B2 Upper-Intermediate", "pwb_unit_id": 1}
+
++++ pwb_experienceunit
+    {"id": 1, "order": 0, "title": "Senior Engineer", "to_date": null, "location": "NY", "from_date": "2020-01-01", "description": "Built things", "pwb_unit_id": 1, "organization": "Acme Corp"}
+    {"id": 2, "order": 1, "title": "Junior", "to_date": "2019-01-01", "location": null, "from_date": "2018-01-01", "description": null, "pwb_unit_id": 1, "organization": null}
+
++++ pwb_educationunit
+    {"id": 1, "image": null, "order": 0, "degree": "BSc", "to_date": "2019-06-01", "location": null, "from_date": "2015-09-01", "description": null, "institution": "MIT", "pwb_unit_id": 1, "field_of_study": "CS"}
+
++++ pwb_portfolioitem
+    {"id": 1, "date": "2023-05-01", "image": null, "order": 0, "title": "My App", "category": "Web", "description": "A web app", "pwb_unit_id": 1}
+    {"id": 2, "date": null, "image": null, "order": 3, "title": "No links", "category": null, "description": null, "pwb_unit_id": 1}
+
++++ pwb_portfolioitemlink
+    {"id": 1, "url": "https://myapp.example.com", "name": "Live", "portfolio_item_id": 1}
+    {"id": 2, "url": "https://code.example.com", "name": "Code", "portfolio_item_id": 1}
+
++++ pwb_certification
+    {"id": 1, "name": "AWS Certified", "image": null, "order": 0, "issue_date": "2022-01-01", "expiry_date": "2025-01-01", "pwb_unit_id": 1, "credential_id": "X1", "credential_url": "https://aws.example.com/x", "issuing_organization": "Amazon"}
+
++++ pwb_award
+    {"id": 1, "date": "2023-06-01", "order": 0, "title": "Best Dev", "issuer": "DevConf", "description": null, "pwb_unit_id": 1}
+
++++ pwb_customsection
+    {"id": 1, "order": 1, "title": "Publications", "pwb_unit_id": 1}
+    {"id": 2, "order": 0, "title": "Empty", "pwb_unit_id": 1}
+
++++ pwb_customsectionitem
+    {"id": 1, "url": null, "order": 1, "title": "My Paper", "to_date": null, "subtitle": "Journal", "from_date": null, "section_id": 1, "description": null}
+    {"id": 2, "url": "https://x.example.com", "order": 0, "title": "Other", "to_date": "2021-01-01", "subtitle": null, "from_date": "2020-01-01", "section_id": 1, "description": "d"}
+
++++ pwb_photo
+
++++ pwb_pwbunitview
+

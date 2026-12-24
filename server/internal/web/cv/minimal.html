@@ -1,0 +1,235 @@
+<div class="cv-page bg-white dark:bg-slate-950 min-h-screen">
+	<div class="max-w-2xl mx-auto px-6 sm:px-10 py-14 sm:py-20">
+		<header class="mb-14">
+			<div class="flex items-start justify-between gap-6 mb-5">
+				<div class="flex-1 min-w-0">
+					<h1 class="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-slate-100 leading-none tracking-tight break-words">{{$.FirstName}}<br>{{$.LastName}}</h1>
+					<p class="mt-3 text-lg text-slate-500 dark:text-slate-400 font-normal">{{$.Headline}}</p>
+				</div>
+				{{if $.Photo}}
+					<img src="{{photo $.Photo 160}}" alt="{{$.FirstName}}" class="h-20 w-20 rounded-2xl object-cover shrink-0">
+				{{else}}
+					<div class="h-20 w-20 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xl font-bold text-slate-400 dark:text-slate-500 shrink-0">{{$.Initials}}</div>
+				{{end}}
+			</div>
+			<div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
+				<a {{link "mailto:" $.Email}} class="flex items-center gap-1.5 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">{{icon "mail" 13 ""}} {{cut}}{{$.Email}}</a>
+				{{if $.Phone}}
+					<a {{link "tel:" $.Phone}} class="flex items-center gap-1.5 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">{{icon "phone" 13 ""}} {{cut}}{{$.Phone}}</a>
+				{{end}}
+				{{if $.Location}}
+					<span class="flex items-center gap-1.5">{{icon "map-pin" 13 ""}} {{cut}}{{$.Location}}</span>
+				{{end}}
+			</div>
+			{{if or $.Links $.PDF}}
+				<div class="flex flex-wrap gap-2 mt-4">
+					{{range $l := $.Links}}
+						<a {{link "" $l.URL}} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-600 dark:text-slate-400 hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-slate-100 transition-all">{{icon (linkIcon $l) 14 ""}} {{cut}}{{$l.Name}}</a>
+					{{end}}
+					{{if $.PDF}}
+						<a {{link "" $.PDF}} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-900 dark:border-slate-100 bg-slate-900 dark:bg-slate-100 text-xs font-semibold text-white dark:text-slate-900 hover:bg-slate-700 dark:hover:bg-slate-200 transition-all">{{icon "download" 12 ""}} Resume</a>
+					{{end}}
+				</div>
+			{{end}}
+		</header>
+		<div class="space-y-14">
+			{{if $.About}}
+				<section data-section="about">
+					<h2 class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500 mb-5">About</h2>
+					<p class="text-slate-700 dark:text-slate-300 leading-relaxed text-[15px]">{{$.About}}</p>
+				</section>
+			{{end}}
+			{{if $.Skills}}
+				<section data-section="skills">
+					<h2 class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500 mb-5">Skills</h2>
+					<div class="space-y-4">
+						{{range $c := $.Categories}}
+							<div class="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+								{{if gt (len $.Categories) 1}}
+									<p class="text-xs font-semibold text-slate-400 dark:text-slate-500 sm:w-24 sm:text-right sm:shrink-0 sm:pt-1.5">{{$c.Name}}</p>
+								{{end}}
+								<div class="flex flex-wrap gap-1.5">
+									{{range $s := $c.Skills}}
+										<span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">{{$s.Name}}</span>
+									{{end}}
+								</div>
+							</div>
+						{{end}}
+					</div>
+				</section>
+			{{end}}
+			{{if $.Experience}}
+				<section data-section="experience">
+					<h2 class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500 mb-5">Experience</h2>
+					<div class="space-y-8">
+						{{range $e := $.Experience}}
+							<div class="group">
+								<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-1.5">
+									<div>
+										<span class="font-bold text-slate-900 dark:text-slate-100">{{$e.Title}}</span>
+										{{if $e.Organization}}
+											<span class="text-slate-500 dark:text-slate-400 font-normal ml-2">{{$e.Organization}}{{cut}}{{if $e.Location}} · {{$e.Location}}{{end}}</span>
+										{{end}}
+									</div>
+									<p class="text-xs text-slate-400 dark:text-slate-500 shrink-0 tabular-nums">{{date $e.From}}{{cut}} – {{cut}}{{date $e.To}}</p>
+								</div>
+								{{if $e.Description}}
+									<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{{$e.Description}}</p>
+								{{end}}
+							</div>
+						{{end}}
+					</div>
+				</section>
+			{{end}}
+			{{if $.Education}}
+				<section data-section="education">
+					<h2 class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500 mb-5">Education</h2>
+					<div class="space-y-6">
+						{{range $e := $.Education}}
+							<div>
+								<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-1">
+									<p class="font-bold text-slate-900 dark:text-slate-100">{{$e.Institution}}</p>
+									<p class="text-xs text-slate-400 dark:text-slate-500 shrink-0 tabular-nums">{{date $e.From}}{{cut}} – {{cut}}{{date $e.To}}</p>
+								</div>
+								{{if $e.Degree}}
+									<p class="text-sm text-slate-600 dark:text-slate-400">{{$e.Degree}}{{cut}}{{if $e.FieldOfStudy}}, {{$e.FieldOfStudy}}{{end}}</p>
+								{{end}}
+								{{if $e.Description}}
+									<p class="text-sm text-slate-500 dark:text-slate-500 mt-1">{{$e.Description}}</p>
+								{{end}}
+							</div>
+						{{end}}
+					</div>
+				</section>
+			{{end}}
+			{{if $.Portfolio}}
+				<section data-section="portfolio">
+					<h2 class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500 mb-5">Projects</h2>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+						{{range $p := $.Portfolio}}
+							<div class="group rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:border-slate-400 dark:hover:border-slate-600 transition-colors">
+								{{if $p.Image}}
+									<div class="h-36 overflow-hidden">
+										<img loading="lazy" src="{{card $p.Image}}" alt="{{$p.Title}}" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
+									</div>
+								{{else}}
+									<div class="h-36 bg-slate-50 dark:bg-slate-900 flex items-center justify-center">
+										<span class="text-3xl font-bold text-slate-200 dark:text-slate-700">{{first $p.Title}}</span>
+									</div>
+								{{end}}
+								<div class="p-4">
+									{{if $p.Category}}
+										<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">{{$p.Category}}</p>
+									{{end}}
+									<p class="font-semibold text-slate-900 dark:text-slate-100 text-sm mt-0.5 leading-snug">{{$p.Title}}</p>
+									{{if $p.Description}}
+										<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed line-clamp-2">{{$p.Description}}</p>
+									{{end}}
+									{{if $p.Links}}
+										<div class="flex gap-3 mt-3">
+											{{range $l := $p.Links}}
+												<a {{link "" $l.URL}} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 underline underline-offset-2 decoration-slate-300 dark:decoration-slate-600">{{icon "external-link" 10 ""}} {{cut}}{{$l.Name}}</a>
+											{{end}}
+										</div>
+									{{end}}
+								</div>
+							</div>
+						{{end}}
+					</div>
+				</section>
+			{{end}}
+			{{if $.Certifications}}
+				<section data-section="certifications">
+					<h2 class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500 mb-5">Certifications</h2>
+					<div class="space-y-4">
+						{{range $c := $.Certifications}}
+							<div class="flex items-start gap-3">
+								{{if $c.Image}}
+									<img loading="lazy" src="{{logo $c.Image 72}}" alt="{{$c.Name}}" class="h-9 w-9 rounded-lg object-contain border border-slate-200 dark:border-slate-800 p-0.5 shrink-0 bg-white dark:bg-slate-900">
+								{{else}}
+									<div class="h-9 w-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0 text-xs font-bold text-slate-400 dark:text-slate-500">{{first $c.Organization}}</div>
+								{{end}}
+								<div>
+									<p class="text-sm font-semibold text-slate-900 dark:text-slate-100 leading-snug">{{$c.Name}}</p>
+									<p class="text-xs text-slate-500 dark:text-slate-400">{{$c.Organization}}{{cut}}{{if $c.Issued}} · {{date $c.Issued}}{{end}}</p>
+									{{if $c.URL}}
+										<a {{link "" $c.URL}} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 underline underline-offset-2 mt-0.5">{{icon "external-link" 10 ""}} View credential</a>
+									{{end}}
+								</div>
+							</div>
+						{{end}}
+					</div>
+				</section>
+			{{end}}
+			{{if $.Awards}}
+				<section data-section="awards">
+					<h2 class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500 mb-5">Awards</h2>
+					<div class="space-y-4">
+						{{range $a := $.Awards}}
+							<div>
+								<div class="flex items-baseline justify-between gap-2 mb-0.5">
+									<p class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{$a.Title}}</p>
+									{{if $a.Date}}
+										<p class="text-xs text-slate-400 dark:text-slate-500 shrink-0 tabular-nums">{{date $a.Date}}</p>
+									{{end}}
+								</div>
+								{{if $a.Issuer}}
+									<p class="text-xs text-slate-500 dark:text-slate-400">{{$a.Issuer}}</p>
+								{{end}}
+								{{if $a.Description}}
+									<p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">{{$a.Description}}</p>
+								{{end}}
+							</div>
+						{{end}}
+					</div>
+				</section>
+			{{end}}
+			{{if $.Languages}}
+				<section data-section="languages">
+					<h2 class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500 mb-5">Languages</h2>
+					<div class="flex flex-wrap gap-2">
+						{{range $l := $.Languages}}
+							<span class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">
+								<span class="font-semibold">{{$l.Name}}</span>
+								<span class="text-slate-400 dark:text-slate-500 ml-1.5">{{$l.Level}}</span>
+							</span>
+						{{end}}
+					</div>
+				</section>
+			{{end}}
+			{{range $cs := $.Sections}}
+				<section data-section="{{section $cs.Title}}">
+					<h2 class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500 mb-5">{{$cs.Title}}</h2>
+					<div class="space-y-6">
+						{{range $item := $cs.Items}}
+							<div>
+								<div class="flex items-baseline justify-between gap-2 mb-0.5">
+									<p class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{$item.Title}}</p>
+									{{if or $item.From $item.To}}
+										<p class="text-xs text-slate-400 dark:text-slate-500 shrink-0 tabular-nums">{{date $item.From}}{{cut}} – {{cut}}{{date $item.To}}</p>
+									{{end}}
+								</div>
+								{{if $item.Subtitle}}
+									<p class="text-xs text-slate-500 dark:text-slate-400">{{$item.Subtitle}}</p>
+								{{end}}
+								{{if $item.Description}}
+									<p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">{{$item.Description}}</p>
+								{{end}}
+								{{if $item.URL}}
+									<a {{link "" $item.URL}} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 underline underline-offset-2 mt-0.5">{{icon "external-link" 10 ""}} View</a>
+								{{end}}
+							</div>
+						{{end}}
+					</div>
+				</section>
+			{{end}}
+		</div>
+		<div class="mt-20 pt-10 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+			<div>
+				<p class="font-bold text-slate-900 dark:text-slate-100">{{$.FirstName}}{{cut}} {{cut}}{{$.LastName}}</p>
+				<p class="text-sm text-slate-500 dark:text-slate-400">{{$.Headline}}</p>
+			</div>
+			<a {{link "mailto:" $.Email}} class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-900 dark:border-slate-100 bg-slate-900 dark:bg-slate-100 text-sm font-semibold text-white dark:text-slate-900 hover:bg-slate-700 dark:hover:bg-slate-200 transition-all">{{icon "mail" 15 ""}} {{cut}}{{$.Email}}</a>
+		</div>
+	</div>
+</div>

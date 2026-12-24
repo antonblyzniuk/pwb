@@ -1,0 +1,3115 @@
+>>> POST /api/v1/pwbunits/ as admin
+    {}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"unit_name":["This field is required."],"first_name":["This field is required."],"last_name":["This field is required."],"headline":["This field is required."],"email":["This field is required."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    []
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"non_field_errors":["Invalid data. Expected a dictionary, but got list."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    "x"
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"non_field_errors":["Invalid data. Expected a dictionary, but got str."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    5
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"non_field_errors":["Invalid data. Expected a dictionary, but got int."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    null
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"non_field_errors":["No data provided"]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "", "first_name": "", "last_name": " ", "headline": "", "email": ""}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": [
+  "This field may not be blank."
+ ],
+ "first_name": [
+  "This field may not be blank."
+ ],
+ "last_name": [
+  "This field may not be blank."
+ ],
+ "headline": [
+  "This field may not be blank."
+ ],
+ "email": [
+  "This field may not be blank."
+ ]
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": null, "first_name": null, "last_name": null, "headline": null, "email": null, "phone": null, "location": null, "about": null, "template": null}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": [
+  "This field may not be null."
+ ],
+ "first_name": [
+  "This field may not be null."
+ ],
+ "last_name": [
+  "This field may not be null."
+ ],
+ "headline": [
+  "This field may not be null."
+ ],
+ "email": [
+  "This field may not be null."
+ ],
+ "template": [
+  "This field may not be null."
+ ]
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": true, "first_name": [], "last_name": {}, "headline": false, "email": 1, "template": 1}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": [
+  "Enter a valid \"slug\" consisting of letters, numbers, underscores or hyphens."
+ ],
+ "first_name": [
+  "Not a valid string."
+ ],
+ "last_name": [
+  "Not a valid string."
+ ],
+ "headline": [
+  "Not a valid string."
+ ],
+ "email": [
+  "Enter a valid email address."
+ ],
+ "template": [
+  "\"1\" is not a valid choice."
+ ]
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-0", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "phone": ""}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-0",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": "",
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-1", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "phone": " "}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-1",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": "",
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-2", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "phone": 1234567890123456789012345}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-2",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": "1234567890123456789012345",
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-3", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "phone": 1.50}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-3",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": "1.5",
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-4", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "phone": 1e400}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-4",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": "inf",
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-5", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "phone": 1e22}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-5",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": "1e+22",
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-6", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "phone": 1E-7}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-6",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": "1e-07",
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-7", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "phone": 123456789012345680000.0}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-7",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": "1.2345678901234568e+20",
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-8", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "phone": -0.0}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-8",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": "-0.0",
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-9", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "phone": "111111111111111111111111111111111"}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"phone":["Ensure this field has no more than 32 characters."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-10", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "about": ""}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-10",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": "",
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-11", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "about": " x "}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-11",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": "x",
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-12", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "about": "long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long l… (15111 bytes)
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-12",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": "long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long",
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-13", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "about": 5}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-13",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": "5",
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-14", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "template": "classic"}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-14",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-15", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "template": "Classic"}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"template":["\"Classic\" is not a valid choice."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-16", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "template": ""}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"template":["\"\" is not a valid choice."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-17", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "template": null}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"template":["This field may not be null."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-18", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "template": ["classic"]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"template":["\"['classic']\" is not a valid choice."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-19", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "template": {"a": "b", "c": [1, 2.5, null, true]}}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"template":["\"{'a': 'b', 'c': [1, 2.5, None, True]}\" is not a valid choice."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-20", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "template": "it's"}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"template":["\"it's\" is not a valid choice."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-21", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "unknown": 1}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-21",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-22", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "owner": 1, "id": 77}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-22",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-23", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "headline": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"headline":["Ensure this field has no more than 120 characters."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-24", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "first_name": "üüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüü"}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-24",
+ "first_name": "üüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüü",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-25", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "first_name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "last_name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"first_name":["Ensure this field has no more than 63 characters."],"last_name":["Ensure this field has no more than 63 characters."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "x", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "unit_name": "with space"}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"unit_name":["Enter a valid \"slug\" consisting of letters, numbers, underscores or hyphens."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "x", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "unit_name": "ümlaut"}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"unit_name":["Enter a valid \"slug\" consisting of letters, numbers, underscores or hyphens."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "x", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "unit_name": "a.b"}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"unit_name":["Enter a valid \"slug\" consisting of letters, numbers, underscores or hyphens."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "x", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "unit_name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"unit_name":["Ensure this field has no more than 50 characters."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "x", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "unit_name": "_-_"}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "_-_",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "x", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "unit_name": 12345}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "12345",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-32", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": null}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":["This field may not be null."]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-33", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": {}}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":{"non_field_errors":["Expected a list of items but got type \"dict\"."]}}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-34", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": "x"}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":{"non_field_errors":["Expected a list of items but got type \"str\"."]}}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-35", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": 5}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":{"non_field_errors":["Expected a list of items but got type \"int\"."]}}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-36", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [1]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":[{"non_field_errors":["Invalid data. Expected a dictionary, but got int."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-37", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [null]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":[["This field may not be null."]]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-38", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [[]]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":[{"non_field_errors":["Invalid data. Expected a dictionary, but got list."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-39", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [{}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":[{"name":["This field is required."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-40", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [{"name": "ok"}, {}, {"name": "ok"}, {"name": ""}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":[{},{"name":["This field is required."]},{},{"name":["This field may not be blank."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-41", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [{"name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "category": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "level": "expert", "order": -1}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "skills": [
+  {
+   "name": [
+    "Ensure this field has no more than 100 characters."
+   ],
+   "category": [
+    "Ensure this field has no more than 100 characters."
+   ],
+   "level": [
+    "\"expert\" is not a valid choice."
+   ],
+   "order": [
+    "Ensure this value is greater than or equal to 0."
+   ]
+  }
+ ]
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-42", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [{"name": "a", "category": "", "level": "", "order": "7"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-42",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [
+  {
+   "name": "a",
+   "category": "",
+   "level": "",
+   "order": 7
+  }
+ ],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-43", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [{"name": "a", "order": 32768}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":[{"order":["Ensure this value is less than or equal to 32767."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-44", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [{"name": "a", "order": 1.0}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-44",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [
+  {
+   "name": "a",
+   "category": null,
+   "level": null,
+   "order": 1
+  }
+ ],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-45", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [{"name": "a", "order": 1.5}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":[{"order":["A valid integer is required."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-46", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [{"name": "a", "order": null}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":[{"order":["This field may not be null."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-47", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [{"name": "a", "order": "x"}, {"name": "a", "order": true}, {"name": "a", "order": []}, {"name": "a", "order": " 3 "}, {"name": "a", "order": "4.0"}, {"name": "a", "order": "1_0"}, {"name": "a", "order": ""}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":[{"order":["A valid integer is required."]},{"order":["A valid integer is required."]},{"order":["A valid integer is required."]},{},{},{},{"order":["A valid integer is required."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-48", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [{"name": "a", "order": 99999999999999999999999999}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":[{"order":["Ensure this value is less than or equal to 32767."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-49", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "skills": [{"name": "a", "order": " 3 "}, {"name": "b", "order": "4.00"}, {"name": "c", "order": "1_0"}, {"name": "d", "order": "+5"}, {"name": "e", "order": "٣"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-49",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [
+  {
+   "name": "a",
+   "category": null,
+   "level": null,
+   "order": 3
+  },
+  {
+   "name": "e",
+   "category": null,
+   "level": null,
+   "order": 3
+  },
+  {
+   "name": "b",
+   "category": null,
+   "level": null,
+   "order": 4
+  },
+  {
+   "name": "d",
+   "category": null,
+   "level": null,
+   "order": 5
+  },
+  {
+   "name": "c",
+   "category": null,
+   "level": null,
+   "order": 10
+  }
+ ],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-50", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"name":["This field is required."],"url":["This field is required."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-51", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "", "url": ""}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"name":["This field may not be blank."],"url":["This field may not be blank."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-52", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": null, "url": null}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"name":["This field may not be null."],"url":["This field may not be null."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-53", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "languages": [{}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"languages":[{"name":["This field is required."],"level":["This field is required."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-54", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "languages": [{"name": "x", "level": "Fluent"}, {"name": "x", "level": ""}, {"name": "x", "level": null}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"languages":[{"level":["\"Fluent\" is not a valid choice."]},{"level":["\"\" is not a valid choice."]},{"level":["This field may not be null."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-55", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "experience_units": [{}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"experience_units":[{"title":["This field is required."],"from_date":["This field is required."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-56", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "experience_units": [{"title": "t", "from_date": "2020-01-01", "to_date": "2020-01-01"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"experience_units":[{"to_date":["to_date must be later than from_date"]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-57", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "experience_units": [{"title": "t", "from_date": "2020-01-01", "to_date": "2019-01-01"}, {"title": "t", "from_date": "2020-01-01", "to_date": "2021-01-01"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"experience_units":[{"to_date":["to_date must be later than from_date"]},{}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-58", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "experience_units": [{"title": "t", "from_date": "", "to_date": ""}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"experience_units":[{"from_date":["Date has wrong format. Use one of these formats instead: YYYY-MM-DD."],"to_date":["Date has wrong format. Use one of these formats instead: YYYY-MM-DD."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-59", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "experience_units": [{"title": "t", "from_date": "01/02/2020", "to_date": "2020-13-01"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"experience_units":[{"from_date":["Date has wrong format. Use one of these formats instead: YYYY-MM-DD."],"to_date":["Date has wrong format. Use one of these formats instead: YYYY-MM-DD."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-60", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "experience_units": [{"title": "t", "from_date": "2020-1-2", "to_date": "20210203"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-60",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [
+  {
+   "id": 1,
+   "title": "t",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2020-01-02",
+   "to_date": "2021-02-03",
+   "order": 0
+  }
+ ],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-61", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "experience_units": [{"title": "t", "from_date": 20200101, "to_date": true}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"experience_units":[{"from_date":["Date has wrong format. Use one of these formats instead: YYYY-MM-DD."],"to_date":["Date has wrong format. Use one of these formats instead: YYYY-MM-DD."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-62", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "experience_units": [{"title": "t", "from_date": "2020-01-01T00:00:00Z"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"experience_units":[{"from_date":["Date has wrong format. Use one of these formats instead: YYYY-MM-DD."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-63", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "experience_units": [{"title": "t", "from_date": "2020-02-30"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"experience_units":[{"from_date":["Date has wrong format. Use one of these formats instead: YYYY-MM-DD."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-64", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "experience_units": [{"title": "t", "from_date": "0001-01-01", "to_date": "9999-12-31"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-64",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [
+  {
+   "id": 2,
+   "title": "t",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "0001-01-01",
+   "to_date": "9999-12-31",
+   "order": 0
+  }
+ ],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-65", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "experience_units": [{"title": "t", "from_date": "2020-W01-1"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-65",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [
+  {
+   "id": 3,
+   "title": "t",
+   "organization": null,
+   "location": null,
+   "description": null,
+   "from_date": "2019-12-30",
+   "to_date": null,
+   "order": 0
+  }
+ ],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-66", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "experience_units": [{"title": "t", "from_date": " 2020-01-01"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"experience_units":[{"from_date":["Date has wrong format. Use one of these formats instead: YYYY-MM-DD."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-67", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "education_units": [{}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"education_units":[{"institution":["This field is required."],"from_date":["This field is required."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-68", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "education_units": [{"institution": "i", "from_date": "2020-01-01", "to_date": "2019-01-01", "degree": "", "image": "x", "id": 5}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"education_units":[{"to_date":["to_date must be later than from_date"]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-69", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "education_units": [{"institution": "i", "from_date": "2020-01-01", "image": "x", "id": 5}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-69",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [
+  {
+   "id": <education id>,
+   "institution": "i",
+   "degree": null,
+   "field_of_study": null,
+   "location": null,
+   "from_date": "2020-01-01",
+   "to_date": null,
+   "description": null,
+   "image": null,
+   "order": 0
+  }
+ ],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-70", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "portfolio_items": [{}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"portfolio_items":[{"title":["This field is required."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-71", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "portfolio_items": [{"title": "t", "id": "x", "date": "x", "links": [{}, {"name": "n", "url": "x"}]}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "portfolio_items": [
+  {
+   "id": [
+    "A valid integer is required."
+   ],
+   "date": [
+    "Date has wrong format. Use one of these formats instead: YYYY-MM-DD."
+   ],
+   "links": [
+    {
+     "name": [
+      "This field is required."
+     ],
+     "url": [
+      "This field is required."
+     ]
+    },
+    {
+     "url": [
+      "Enter a valid URL."
+     ]
+    }
+   ]
+  }
+ ]
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-72", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "portfolio_items": [{"title": "t", "links": null}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"portfolio_items":[{"links":["This field may not be null."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-73", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "portfolio_items": [{"title": "t", "id": null}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"portfolio_items":[{"id":["This field may not be null."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-74", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "portfolio_items": [{"title": "t", "id": 0}, {"title": "u", "id": 12345, "links": []}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-74",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [
+  {
+   "id": 1,
+   "title": "t",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 0
+  },
+  {
+   "id": 2,
+   "title": "u",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [],
+   "order": 0
+  }
+ ],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-75", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "portfolio_items": [{"title": "t", "links": {"a": 1}}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"portfolio_items":[{"links":{"non_field_errors":["Expected a list of items but got type \"dict\"."]}}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-76", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "certifications": [{}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"certifications":[{"name":["This field is required."],"issuing_organization":["This field is required."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-77", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "certifications": [{"name": "n", "issuing_organization": "o", "issue_date": "2020-01-01", "expiry_date": "2020-01-01"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"certifications":[{"expiry_date":["expiry_date must be later than issue_date"]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-78", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "certifications": [{"name": "n", "issuing_organization": "o", "credential_url": "", "credential_id": ""}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-78",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [
+  {
+   "id": 1,
+   "name": "n",
+   "issuing_organization": "o",
+   "issue_date": null,
+   "expiry_date": null,
+   "credential_id": "",
+   "credential_url": "",
+   "image": null,
+   "order": 0
+  }
+ ],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-79", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "certifications": [{"name": "n", "issuing_organization": "o", "credential_url": "nope"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"certifications":[{"credential_url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-80", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "awards": [{}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"awards":[{"title":["This field is required."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-81", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "awards": [{"title": "t", "date": "x"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"awards":[{"date":["Date has wrong format. Use one of these formats instead: YYYY-MM-DD."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-82", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "custom_sections": [{}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"custom_sections":[{"title":["This field is required."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-83", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "custom_sections": [{"title": "t", "items": [{}]}, {"title": "t", "items": [{"title": "i", "url": "x"}, {"title": "i", "from_date": "2020-01-01", "to_date": "2019-01-01"}]}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"custom_sections":[{"items":[{"title":["This field is required."]}]},{"items":[{"url":["Enter a valid URL."]},{"to_date":["to_date must be later than from_date"]}]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-84", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "custom_sections": [{"title": "t", "items": null}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"custom_sections":[{"items":["This field may not be null."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-85", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "custom_sections": [{"title": "t", "items": [{"title": "i", "url": "", "subtitle": ""}]}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "unit-85",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [
+  {
+   "title": "t",
+   "order": 0,
+   "items": [
+    {
+     "title": "i",
+     "subtitle": "",
+     "from_date": null,
+     "to_date": null,
+     "description": null,
+     "url": "",
+     "order": 0
+    }
+   ]
+  }
+ ],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "unit-86", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "email": "nope", "skills": [{}], "links": [{"name": "x", "url": "nope"}], "awards": 5}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "email": [
+  "Enter a valid email address."
+ ],
+ "skills": [
+  {
+   "name": [
+    "This field is required."
+   ]
+  }
+ ],
+ "links": [
+  {
+   "url": [
+    "Enter a valid URL."
+   ]
+  }
+ ],
+ "awards": {
+  "non_field_errors": [
+   "Expected a list of items but got type \"int\"."
+  ]
+ }
+}
+
+=== addresses
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-0", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://localhost"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-0",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://localhost"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-1", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://<server>/x"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-1",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://<server>/x"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-2", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "HTTP://EXAMPLE.COM"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-2",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "HTTP://EXAMPLE.COM"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-3", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "example.com"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-4", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "//example.com"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-5", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "javascript:alert(1)"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-6", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "mailto:a@b.com"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-7", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-8", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://a"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-9", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://a.b"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-10", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://a.bc"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-10",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://a.bc"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-11", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://1.2.3.4"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-11",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://1.2.3.4"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-12", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://1.2.3.256"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-13", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://[::1]/x"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-13",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://[::1]/x"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-14", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://[::g]/"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-15", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://user:pass@example.com/"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-15",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://user:pass@example.com/"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-16", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://us er@example.com"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-17", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://example.com/a b"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-18", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://example.com/ü?q=ü#ü"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-18",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://example.com/ü?q=ü#ü"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-19", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://müller.de"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-19",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://müller.de"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-20", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://xn--mller-kva.de"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-20",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://xn--mller-kva.de"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-21", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "ftps://a.bc"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-21",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "ftps://a.bc"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-22", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "ws://a.bc"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-23", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://example.com:99999/"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-23",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://example.com:99999/"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-24", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://example.com:999999/"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-25", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://-a.com"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-26", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://a-.com"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-27", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://a..com"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-28", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://example.com."}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-28",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://example.com."
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-29", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://a_b.com"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-30", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://example.com\n"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-30",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://example.com"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-31", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": " http://example.com "}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-31",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://example.com"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-32", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Ensure this field has no more than 200 characters."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-33", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://.com"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-34", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://example.c"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-35", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://example.123"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-36", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://example.com?x"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-36",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://example.com?x"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-37", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://example.com#x"}]}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "url-37",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [
+  {
+   "name": "x",
+   "url": "http://example.com#x"
+  }
+ ],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-38", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http:///x"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+>>> POST /api/v1/pwbunits/ as admin
+    {"unit_name": "url-39", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com", "links": [{"name": "x", "url": "http://01.2.3.4"}]}
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"links":[{"url":["Enter a valid URL."]}]}
+
+=== forms
+
+>>> POST /api/v1/pwbunits/ as admin
+    first_name=A
+    last_name=B
+    headline=H
+    email=a@b.com
+    unit_name=form-one
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "form-one",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    first_name=A
+    last_name=B
+    headline=H
+    email=a@b.com
+    unit_name=form-two
+    phone=
+    template=
+    skills[0]name=Go
+    skills[0]order=3
+    skills[1]name=C
+    portfolio_items[0]title=P
+    portfolio_items[0]links[0]name=L
+    portfolio_items[0]links[0]url=http://a.bc
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "form-two",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": "",
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [
+  {
+   "name": "C",
+   "category": null,
+   "level": null,
+   "order": 0
+  },
+  {
+   "name": "Go",
+   "category": null,
+   "level": null,
+   "order": 3
+  }
+ ],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [
+  {
+   "id": 3,
+   "title": "P",
+   "category": null,
+   "description": null,
+   "date": null,
+   "image": null,
+   "links": [
+    {
+     "name": "L",
+     "url": "http://a.bc"
+    }
+   ],
+   "order": 0
+  }
+ ],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as admin
+    first_name=A
+    last_name=B
+    headline=H
+    email=a@b.com
+    unit_name=form-three
+    skills[0]order=3
+    links=x
+<<< 400
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"skills":[{"name":["This field is required."]}]}
+
++++ pwb_skill
+    {"id": 1, "name": "a", "level": "", "order": 7, "category": "", "pwb_unit_id": 20}
+    {"id": 2, "name": "a", "level": null, "order": 1, "category": null, "pwb_unit_id": 21}
+    {"id": 3, "name": "a", "level": null, "order": 3, "category": null, "pwb_unit_id": 22}
+    {"id": 4, "name": "b", "level": null, "order": 4, "category": null, "pwb_unit_id": 22}
+    {"id": 5, "name": "c", "level": null, "order": 10, "category": null, "pwb_unit_id": 22}
+    {"id": 6, "name": "d", "level": null, "order": 5, "category": null, "pwb_unit_id": 22}
+    {"id": 7, "name": "e", "level": null, "order": 3, "category": null, "pwb_unit_id": 22}
+    {"id": 8, "name": "Go", "level": null, "order": 3, "category": null, "pwb_unit_id": 48}
+    {"id": 9, "name": "C", "level": null, "order": 0, "category": null, "pwb_unit_id": 48}
+
++++ pwb_link
+    {"id": 1, "url": "http://localhost", "name": "x", "pwb_unit_id": 30}
+    {"id": 2, "url": "http://<server>/x", "name": "x", "pwb_unit_id": 31}
+    {"id": 3, "url": "HTTP://EXAMPLE.COM", "name": "x", "pwb_unit_id": 32}
+    {"id": 4, "url": "http://a.bc", "name": "x", "pwb_unit_id": 33}
+    {"id": 5, "url": "http://1.2.3.4", "name": "x", "pwb_unit_id": 34}
+    {"id": 6, "url": "http://[::1]/x", "name": "x", "pwb_unit_id": 35}
+    {"id": 7, "url": "http://user:pass@example.com/", "name": "x", "pwb_unit_id": 36}
+    {"id": 8, "url": "http://example.com/ü?q=ü#ü", "name": "x", "pwb_unit_id": 37}
+    {"id": 9, "url": "http://müller.de", "name": "x", "pwb_unit_id": 38}
+    {"id": 10, "url": "http://xn--mller-kva.de", "name": "x", "pwb_unit_id": 39}
+    {"id": 11, "url": "ftps://a.bc", "name": "x", "pwb_unit_id": 40}
+    {"id": 12, "url": "http://example.com:99999/", "name": "x", "pwb_unit_id": 41}
+    {"id": 13, "url": "http://example.com.", "name": "x", "pwb_unit_id": 42}
+    {"id": 14, "url": "http://example.com", "name": "x", "pwb_unit_id": 43}
+    {"id": 15, "url": "http://example.com", "name": "x", "pwb_unit_id": 44}
+    {"id": 16, "url": "http://example.com?x", "name": "x", "pwb_unit_id": 45}
+    {"id": 17, "url": "http://example.com#x", "name": "x", "pwb_unit_id": 46}
+
++++ pwb_experienceunit
+    {"id": 1, "order": 0, "title": "t", "to_date": "2021-02-03", "location": null, "from_date": "2020-01-02", "description": null, "pwb_unit_id": 23, "organization": null}
+    {"id": 2, "order": 0, "title": "t", "to_date": "9999-12-31", "location": null, "from_date": "0001-01-01", "description": null, "pwb_unit_id": 24, "organization": null}
+    {"id": 3, "order": 0, "title": "t", "to_date": null, "location": null, "from_date": "2019-12-30", "description": null, "pwb_unit_id": 25, "organization": null}
+
++++ pwb_educationunit
+    {"id": 1, "image": null, "order": 0, "degree": null, "to_date": null, "location": null, "from_date": "2020-01-01", "description": null, "institution": "i", "pwb_unit_id": 26, "field_of_study": null}
+
++++ pwb_portfolioitem
+    {"id": 1, "date": null, "image": null, "order": 0, "title": "t", "category": null, "description": null, "pwb_unit_id": 27}
+    {"id": 2, "date": null, "image": null, "order": 0, "title": "u", "category": null, "description": null, "pwb_unit_id": 27}
+    {"id": 3, "date": null, "image": null, "order": 0, "title": "P", "category": null, "description": null, "pwb_unit_id": 48}
+
++++ pwb_certification
+    {"id": 1, "name": "n", "image": null, "order": 0, "issue_date": null, "expiry_date": null, "pwb_unit_id": 28, "credential_id": "", "credential_url": "", "issuing_organization": "o"}
+
++++ pwb_award
+
++++ pwb_customsectionitem
+    {"id": 1, "url": "", "order": 0, "title": "i", "to_date": null, "subtitle": "", "from_date": null, "section_id": 1, "description": null}
+

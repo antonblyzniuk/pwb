@@ -1,0 +1,8000 @@
+>>> POST /api/v1/pwbunits/ as owner
+    {"unit_name": "mine", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com"}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "mine",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/ as owner
+    {"unit_name": "quiet", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com"}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "quiet",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> GET /api/v1/pwbunits/mine/analytics/ as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "total_views": 277,
+ "unique_visitors": 4,
+ "web_views": 185,
+ "api_views": 92,
+ "all_time_total": 400,
+ "period_days": 30,
+ "views_over_time": [
+  {
+   "date": "<today - 29>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 28>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 27>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 26>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 25>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 24>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 23>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 22>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 21>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 20>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 19>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 18>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 17>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 16>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 15>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 14>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 13>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 12>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 11>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 10>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 9>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 8>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 7>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 6>",
+   "total": 19,
+   "web": 13,
+   "api": 6
+  },
+  {
+   "date": "<today - 5>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 4>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 3>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 2>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 1>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 0>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  }
+ ],
+ "by_source": {
+  "web": 185,
+  "api": 92
+ },
+ "by_device": {
+  "desktop": 79,
+  "mobile": 79,
+  "tablet": 79,
+  "unknown": 40
+ },
+ "top_referrers": [
+  {
+   "referrer": "google.com",
+   "count": 51
+  },
+  {
+   "referrer": "linkedin.com",
+   "count": 50
+  },
+  {
+   "referrer": "x.com",
+   "count": 50
+  }
+ ],
+ "engagement": {
+  "total_sessions": 136,
+  "avg_time_on_page": 6,
+  "avg_scroll_depth": 42,
+  "pdf_downloads": 34,
+  "email_clicks": 28,
+  "phone_clicks": 23,
+  "top_sections": [
+   {
+    "section": "about",
+    "count": 102
+   },
+   {
+    "section": "skills",
+    "count": 34
+   },
+   {
+    "section": "experience",
+    "count": 34
+   }
+  ],
+  "top_links_clicked": [
+   {
+    "link": "GitHub",
+    "count": 57
+   },
+   {
+    "link": "LinkedIn",
+    "count": 34
+   },
+   {
+    "link": "Mail",
+    "count": 23
+   },
+   {
+    "link": "a",
+    "count": 22
+   },
+   {
+    "link": "b",
+    "count": 22
+   },
+   {
+    "link": "c",
+    "count": 22
+   },
+   {
+    "link": "d",
+    "count": 22
+   },
+   {
+    "link": "e",
+    "count": 22
+   },
+   {
+    "link": "f",
+    "count": 22
+   },
+   {
+    "link": "g",
+    "count": 22
+   }
+  ],
+  "by_language": [
+   {
+    "language": "de",
+    "count": 41
+   },
+   {
+    "language": "en-US",
+    "count": 41
+   },
+   {
+    "language": "uk",
+    "count": 27
+   }
+  ],
+  "by_timezone": [
+   {
+    "timezone": "Europe/Kyiv",
+    "count": 37
+   },
+   {
+    "timezone": "UTC",
+    "count": 37
+   },
+   {
+    "timezone": "America/New_York",
+    "count": 25
+   }
+  ],
+  "by_color_scheme": {
+   "dark": 76,
+   "light": 30,
+   "unknown": 30
+  },
+  "by_connection": {
+   "3g": 39,
+   "4g": 39,
+   "unknown": 19
+  },
+  "top_resolutions": [
+   {
+    "resolution": "1100x750",
+    "count": 7
+   },
+   {
+    "resolution": "1200x800",
+    "count": 7
+   },
+   {
+    "resolution": "1400x750",
+    "count": 7
+   },
+   {
+    "resolution": "1500x800",
+    "count": 7
+   },
+   {
+    "resolution": "1000x750",
+    "count": 7
+   }
+  ]
+ }
+}
+
+>>> GET /api/v1/pwbunits/mine/analytics/?period=7 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "total_views": 65,
+ "unique_visitors": 4,
+ "web_views": 44,
+ "api_views": 21,
+ "all_time_total": 400,
+ "period_days": 7,
+ "views_over_time": [
+  {
+   "date": "<today - 6>",
+   "total": 19,
+   "web": 13,
+   "api": 6
+  },
+  {
+   "date": "<today - 5>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 4>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 3>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 2>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 1>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 0>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  }
+ ],
+ "by_source": {
+  "web": 44,
+  "api": 21
+ },
+ "by_device": {
+  "desktop": 19,
+  "mobile": 19,
+  "tablet": 18,
+  "unknown": 9
+ },
+ "top_referrers": [
+  {
+   "referrer": "google.com",
+   "count": 12
+  },
+  {
+   "referrer": "linkedin.com",
+   "count": 12
+  },
+  {
+   "referrer": "x.com",
+   "count": 12
+  }
+ ],
+ "engagement": {
+  "total_sessions": 32,
+  "avg_time_on_page": 6,
+  "avg_scroll_depth": 16,
+  "pdf_downloads": 8,
+  "email_clicks": 7,
+  "phone_clicks": 6,
+  "top_sections": [
+   {
+    "section": "about",
+    "count": 24
+   },
+   {
+    "section": "skills",
+    "count": 8
+   },
+   {
+    "section": "experience",
+    "count": 8
+   }
+  ],
+  "top_links_clicked": [
+   {
+    "link": "GitHub",
+    "count": 13
+   },
+   {
+    "link": "LinkedIn",
+    "count": 8
+   },
+   {
+    "link": "Mail",
+    "count": 6
+   },
+   {
+    "link": "a",
+    "count": 5
+   },
+   {
+    "link": "b",
+    "count": 5
+   },
+   {
+    "link": "c",
+    "count": 5
+   },
+   {
+    "link": "d",
+    "count": 5
+   },
+   {
+    "link": "e",
+    "count": 5
+   },
+   {
+    "link": "f",
+    "count": 5
+   },
+   {
+    "link": "g",
+    "count": 5
+   }
+  ],
+  "by_language": [
+   {
+    "language": "de",
+    "count": 10
+   },
+   {
+    "language": "en-US",
+    "count": 10
+   },
+   {
+    "language": "uk",
+    "count": 6
+   }
+  ],
+  "by_timezone": [
+   {
+    "timezone": "Europe/Kyiv",
+    "count": 9
+   },
+   {
+    "timezone": "UTC",
+    "count": 9
+   },
+   {
+    "timezone": "America/New_York",
+    "count": 6
+   }
+  ],
+  "by_color_scheme": {
+   "dark": 18,
+   "light": 7,
+   "unknown": 7
+  },
+  "by_connection": {
+   "3g": 9,
+   "4g": 9,
+   "unknown": 5
+  },
+  "top_resolutions": [
+   {
+    "resolution": "1100x750",
+    "count": 2
+   },
+   {
+    "resolution": "1200x800",
+    "count": 2
+   },
+   {
+    "resolution": "1300x700",
+    "count": 2
+   },
+   {
+    "resolution": "1400x750",
+    "count": 2
+   },
+   {
+    "resolution": "1500x800",
+    "count": 2
+   }
+  ]
+ }
+}
+
+>>> GET /api/v1/pwbunits/mine/analytics/?period=90 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "total_views": 400,
+ "unique_visitors": 4,
+ "web_views": 267,
+ "api_views": 133,
+ "all_time_total": 400,
+ "period_days": 90,
+ "views_over_time": [
+  {
+   "date": "<today - 89>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 88>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 87>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 86>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 85>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 84>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 83>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 82>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 81>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 80>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 79>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 78>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 77>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 76>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 75>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 74>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 73>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 72>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 71>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 70>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 69>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 68>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 67>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 66>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 65>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 64>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 63>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 62>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 61>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 60>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 59>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 58>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 57>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 56>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 55>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 54>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 53>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 52>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 51>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 50>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 49>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 48>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 47>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 46>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 45>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 44>",
+   "total": 3,
+   "web": 2,
+   "api": 1
+  },
+  {
+   "date": "<today - 43>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 42>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 41>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 40>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 39>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 38>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 37>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 36>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 35>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 34>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 33>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 32>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 31>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 30>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 29>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 28>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 27>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 26>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 25>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 24>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 23>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 22>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 21>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 20>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 19>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 18>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 17>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 16>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 15>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 14>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 13>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 12>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 11>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 10>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 9>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 8>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 7>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 6>",
+   "total": 19,
+   "web": 13,
+   "api": 6
+  },
+  {
+   "date": "<today - 5>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 4>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 3>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 2>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 1>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 0>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  }
+ ],
+ "by_source": {
+  "web": 267,
+  "api": 133
+ },
+ "by_device": {
+  "desktop": 115,
+  "mobile": 114,
+  "tablet": 114,
+  "unknown": 57
+ },
+ "top_referrers": [
+  {
+   "referrer": "google.com",
+   "count": 73
+  },
+  {
+   "referrer": "linkedin.com",
+   "count": 73
+  },
+  {
+   "referrer": "x.com",
+   "count": 73
+  }
+ ],
+ "engagement": {
+  "total_sessions": 150,
+  "avg_time_on_page": 6,
+  "avg_scroll_depth": 42,
+  "pdf_downloads": 38,
+  "email_clicks": 30,
+  "phone_clicks": 25,
+  "top_sections": [
+   {
+    "section": "about",
+    "count": 112
+   },
+   {
+    "section": "skills",
+    "count": 38
+   },
+   {
+    "section": "experience",
+    "count": 37
+   }
+  ],
+  "top_links_clicked": [
+   {
+    "link": "GitHub",
+    "count": 63
+   },
+   {
+    "link": "LinkedIn",
+    "count": 38
+   },
+   {
+    "link": "Mail",
+    "count": 25
+   },
+   {
+    "link": "a",
+    "count": 25
+   },
+   {
+    "link": "b",
+    "count": 25
+   },
+   {
+    "link": "c",
+    "count": 25
+   },
+   {
+    "link": "d",
+    "count": 25
+   },
+   {
+    "link": "e",
+    "count": 25
+   },
+   {
+    "link": "f",
+    "count": 25
+   },
+   {
+    "link": "g",
+    "count": 25
+   }
+  ],
+  "by_language": [
+   {
+    "language": "de",
+    "count": 45
+   },
+   {
+    "language": "en-US",
+    "count": 45
+   },
+   {
+    "language": "uk",
+    "count": 30
+   }
+  ],
+  "by_timezone": [
+   {
+    "timezone": "Europe/Kyiv",
+    "count": 41
+   },
+   {
+    "timezone": "UTC",
+    "count": 41
+   },
+   {
+    "timezone": "America/New_York",
+    "count": 27
+   }
+  ],
+  "by_color_scheme": {
+   "dark": 83,
+   "light": 34,
+   "unknown": 33
+  },
+  "by_connection": {
+   "3g": 43,
+   "4g": 43,
+   "unknown": 21
+  },
+  "top_resolutions": [
+   {
+    "resolution": "1100x750",
+    "count": 8
+   },
+   {
+    "resolution": "1200x800",
+    "count": 8
+   },
+   {
+    "resolution": "1400x750",
+    "count": 7
+   },
+   {
+    "resolution": "1500x800",
+    "count": 7
+   },
+   {
+    "resolution": "1000x750",
+    "count": 7
+   }
+  ]
+ }
+}
+
+>>> GET /api/v1/pwbunits/mine/analytics/?period=365 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "total_views": 400,
+ "unique_visitors": 4,
+ "web_views": 267,
+ "api_views": 133,
+ "all_time_total": 400,
+ "period_days": 365,
+ "views_over_time": [
+  {
+   "date": "<today - 364>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 363>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 362>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 361>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 360>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 359>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 358>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 357>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 356>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 355>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 354>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 353>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 352>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 351>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 350>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 349>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 348>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 347>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 346>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 345>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 344>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 343>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 342>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 341>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 340>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 339>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 338>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 337>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 336>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 335>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 334>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 333>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 332>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 331>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 330>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 329>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 328>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 327>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 326>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 325>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 324>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 323>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 322>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 321>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 320>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 319>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 318>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 317>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 316>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 315>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 314>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 313>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 312>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 311>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 310>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 309>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 308>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 307>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 306>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 305>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 304>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 303>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 302>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 301>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 300>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 299>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 298>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 297>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 296>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 295>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 294>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 293>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 292>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 291>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 290>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 289>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 288>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 287>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 286>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 285>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 284>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 283>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 282>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 281>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 280>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 279>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 278>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 277>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 276>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 275>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 274>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 273>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 272>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 271>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 270>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 269>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 268>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 267>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 266>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 265>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 264>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 263>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 262>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 261>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 260>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 259>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 258>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 257>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 256>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 255>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 254>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 253>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 252>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 251>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 250>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 249>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 248>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 247>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 246>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 245>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 244>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 243>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 242>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 241>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 240>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 239>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 238>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 237>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 236>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 235>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 234>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 233>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 232>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 231>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 230>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 229>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 228>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 227>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 226>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 225>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 224>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 223>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 222>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 221>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 220>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 219>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 218>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 217>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 216>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 215>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 214>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 213>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 212>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 211>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 210>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 209>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 208>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 207>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 206>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 205>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 204>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 203>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 202>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 201>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 200>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 199>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 198>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 197>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 196>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 195>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 194>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 193>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 192>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 191>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 190>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 189>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 188>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 187>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 186>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 185>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 184>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 183>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 182>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 181>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 180>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 179>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 178>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 177>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 176>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 175>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 174>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 173>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 172>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 171>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 170>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 169>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 168>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 167>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 166>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 165>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 164>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 163>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 162>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 161>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 160>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 159>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 158>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 157>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 156>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 155>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 154>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 153>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 152>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 151>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 150>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 149>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 148>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 147>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 146>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 145>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 144>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 143>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 142>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 141>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 140>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 139>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 138>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 137>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 136>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 135>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 134>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 133>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 132>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 131>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 130>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 129>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 128>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 127>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 126>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 125>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 124>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 123>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 122>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 121>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 120>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 119>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 118>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 117>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 116>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 115>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 114>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 113>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 112>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 111>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 110>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 109>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 108>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 107>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 106>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 105>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 104>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 103>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 102>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 101>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 100>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 99>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 98>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 97>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 96>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 95>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 94>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 93>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 92>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 91>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 90>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 89>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 88>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 87>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 86>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 85>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 84>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 83>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 82>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 81>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 80>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 79>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 78>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 77>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 76>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 75>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 74>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 73>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 72>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 71>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 70>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 69>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 68>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 67>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 66>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 65>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 64>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 63>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 62>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 61>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 60>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 59>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 58>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 57>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 56>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 55>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 54>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 53>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 52>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 51>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 50>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 49>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 48>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 47>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 46>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 45>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 44>",
+   "total": 3,
+   "web": 2,
+   "api": 1
+  },
+  {
+   "date": "<today - 43>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 42>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 41>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 40>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 39>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 38>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 37>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 36>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 35>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 34>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 33>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 32>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 31>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 30>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 29>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 28>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 27>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 26>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 25>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 24>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 23>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 22>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 21>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 20>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 19>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 18>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 17>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 16>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 15>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 14>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 13>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 12>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 11>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 10>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 9>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 8>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 7>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 6>",
+   "total": 19,
+   "web": 13,
+   "api": 6
+  },
+  {
+   "date": "<today - 5>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 4>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 3>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 2>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 1>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 0>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  }
+ ],
+ "by_source": {
+  "web": 267,
+  "api": 133
+ },
+ "by_device": {
+  "desktop": 115,
+  "mobile": 114,
+  "tablet": 114,
+  "unknown": 57
+ },
+ "top_referrers": [
+  {
+   "referrer": "google.com",
+   "count": 73
+  },
+  {
+   "referrer": "linkedin.com",
+   "count": 73
+  },
+  {
+   "referrer": "x.com",
+   "count": 73
+  }
+ ],
+ "engagement": {
+  "total_sessions": 150,
+  "avg_time_on_page": 6,
+  "avg_scroll_depth": 42,
+  "pdf_downloads": 38,
+  "email_clicks": 30,
+  "phone_clicks": 25,
+  "top_sections": [
+   {
+    "section": "about",
+    "count": 112
+   },
+   {
+    "section": "skills",
+    "count": 38
+   },
+   {
+    "section": "experience",
+    "count": 37
+   }
+  ],
+  "top_links_clicked": [
+   {
+    "link": "GitHub",
+    "count": 63
+   },
+   {
+    "link": "LinkedIn",
+    "count": 38
+   },
+   {
+    "link": "Mail",
+    "count": 25
+   },
+   {
+    "link": "a",
+    "count": 25
+   },
+   {
+    "link": "b",
+    "count": 25
+   },
+   {
+    "link": "c",
+    "count": 25
+   },
+   {
+    "link": "d",
+    "count": 25
+   },
+   {
+    "link": "e",
+    "count": 25
+   },
+   {
+    "link": "f",
+    "count": 25
+   },
+   {
+    "link": "g",
+    "count": 25
+   }
+  ],
+  "by_language": [
+   {
+    "language": "de",
+    "count": 45
+   },
+   {
+    "language": "en-US",
+    "count": 45
+   },
+   {
+    "language": "uk",
+    "count": 30
+   }
+  ],
+  "by_timezone": [
+   {
+    "timezone": "Europe/Kyiv",
+    "count": 41
+   },
+   {
+    "timezone": "UTC",
+    "count": 41
+   },
+   {
+    "timezone": "America/New_York",
+    "count": 27
+   }
+  ],
+  "by_color_scheme": {
+   "dark": 83,
+   "light": 34,
+   "unknown": 33
+  },
+  "by_connection": {
+   "3g": 43,
+   "4g": 43,
+   "unknown": 21
+  },
+  "top_resolutions": [
+   {
+    "resolution": "1100x750",
+    "count": 8
+   },
+   {
+    "resolution": "1200x800",
+    "count": 8
+   },
+   {
+    "resolution": "1400x750",
+    "count": 7
+   },
+   {
+    "resolution": "1500x800",
+    "count": 7
+   },
+   {
+    "resolution": "1000x750",
+    "count": 7
+   }
+  ]
+ }
+}
+
+>>> GET /api/v1/pwbunits/mine/analytics/?period=1 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "total_views": 65,
+ "unique_visitors": 4,
+ "web_views": 44,
+ "api_views": 21,
+ "all_time_total": 400,
+ "period_days": 7,
+ "views_over_time": [
+  {
+   "date": "<today - 6>",
+   "total": 19,
+   "web": 13,
+   "api": 6
+  },
+  {
+   "date": "<today - 5>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 4>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 3>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 2>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 1>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 0>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  }
+ ],
+ "by_source": {
+  "web": 44,
+  "api": 21
+ },
+ "by_device": {
+  "desktop": 19,
+  "mobile": 19,
+  "tablet": 18,
+  "unknown": 9
+ },
+ "top_referrers": [
+  {
+   "referrer": "google.com",
+   "count": 12
+  },
+  {
+   "referrer": "linkedin.com",
+   "count": 12
+  },
+  {
+   "referrer": "x.com",
+   "count": 12
+  }
+ ],
+ "engagement": {
+  "total_sessions": 32,
+  "avg_time_on_page": 6,
+  "avg_scroll_depth": 16,
+  "pdf_downloads": 8,
+  "email_clicks": 7,
+  "phone_clicks": 6,
+  "top_sections": [
+   {
+    "section": "about",
+    "count": 24
+   },
+   {
+    "section": "skills",
+    "count": 8
+   },
+   {
+    "section": "experience",
+    "count": 8
+   }
+  ],
+  "top_links_clicked": [
+   {
+    "link": "GitHub",
+    "count": 13
+   },
+   {
+    "link": "LinkedIn",
+    "count": 8
+   },
+   {
+    "link": "Mail",
+    "count": 6
+   },
+   {
+    "link": "a",
+    "count": 5
+   },
+   {
+    "link": "b",
+    "count": 5
+   },
+   {
+    "link": "c",
+    "count": 5
+   },
+   {
+    "link": "d",
+    "count": 5
+   },
+   {
+    "link": "e",
+    "count": 5
+   },
+   {
+    "link": "f",
+    "count": 5
+   },
+   {
+    "link": "g",
+    "count": 5
+   }
+  ],
+  "by_language": [
+   {
+    "language": "de",
+    "count": 10
+   },
+   {
+    "language": "en-US",
+    "count": 10
+   },
+   {
+    "language": "uk",
+    "count": 6
+   }
+  ],
+  "by_timezone": [
+   {
+    "timezone": "Europe/Kyiv",
+    "count": 9
+   },
+   {
+    "timezone": "UTC",
+    "count": 9
+   },
+   {
+    "timezone": "America/New_York",
+    "count": 6
+   }
+  ],
+  "by_color_scheme": {
+   "dark": 18,
+   "light": 7,
+   "unknown": 7
+  },
+  "by_connection": {
+   "3g": 9,
+   "4g": 9,
+   "unknown": 5
+  },
+  "top_resolutions": [
+   {
+    "resolution": "1100x750",
+    "count": 2
+   },
+   {
+    "resolution": "1200x800",
+    "count": 2
+   },
+   {
+    "resolution": "1300x700",
+    "count": 2
+   },
+   {
+    "resolution": "1400x750",
+    "count": 2
+   },
+   {
+    "resolution": "1500x800",
+    "count": 2
+   }
+  ]
+ }
+}
+
+>>> GET /api/v1/pwbunits/mine/analytics/?period=1000 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "total_views": 400,
+ "unique_visitors": 4,
+ "web_views": 267,
+ "api_views": 133,
+ "all_time_total": 400,
+ "period_days": 365,
+ "views_over_time": [
+  {
+   "date": "<today - 364>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 363>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 362>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 361>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 360>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 359>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 358>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 357>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 356>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 355>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 354>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 353>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 352>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 351>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 350>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 349>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 348>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 347>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 346>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 345>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 344>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 343>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 342>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 341>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 340>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 339>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 338>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 337>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 336>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 335>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 334>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 333>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 332>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 331>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 330>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 329>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 328>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 327>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 326>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 325>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 324>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 323>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 322>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 321>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 320>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 319>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 318>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 317>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 316>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 315>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 314>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 313>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 312>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 311>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 310>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 309>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 308>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 307>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 306>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 305>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 304>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 303>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 302>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 301>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 300>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 299>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 298>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 297>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 296>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 295>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 294>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 293>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 292>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 291>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 290>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 289>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 288>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 287>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 286>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 285>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 284>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 283>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 282>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 281>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 280>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 279>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 278>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 277>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 276>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 275>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 274>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 273>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 272>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 271>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 270>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 269>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 268>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 267>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 266>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 265>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 264>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 263>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 262>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 261>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 260>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 259>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 258>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 257>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 256>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 255>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 254>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 253>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 252>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 251>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 250>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 249>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 248>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 247>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 246>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 245>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 244>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 243>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 242>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 241>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 240>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 239>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 238>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 237>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 236>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 235>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 234>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 233>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 232>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 231>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 230>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 229>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 228>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 227>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 226>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 225>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 224>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 223>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 222>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 221>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 220>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 219>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 218>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 217>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 216>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 215>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 214>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 213>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 212>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 211>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 210>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 209>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 208>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 207>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 206>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 205>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 204>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 203>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 202>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 201>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 200>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 199>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 198>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 197>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 196>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 195>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 194>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 193>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 192>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 191>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 190>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 189>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 188>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 187>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 186>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 185>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 184>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 183>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 182>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 181>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 180>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 179>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 178>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 177>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 176>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 175>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 174>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 173>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 172>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 171>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 170>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 169>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 168>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 167>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 166>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 165>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 164>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 163>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 162>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 161>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 160>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 159>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 158>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 157>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 156>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 155>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 154>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 153>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 152>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 151>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 150>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 149>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 148>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 147>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 146>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 145>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 144>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 143>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 142>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 141>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 140>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 139>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 138>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 137>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 136>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 135>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 134>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 133>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 132>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 131>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 130>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 129>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 128>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 127>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 126>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 125>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 124>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 123>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 122>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 121>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 120>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 119>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 118>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 117>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 116>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 115>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 114>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 113>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 112>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 111>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 110>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 109>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 108>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 107>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 106>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 105>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 104>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 103>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 102>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 101>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 100>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 99>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 98>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 97>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 96>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 95>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 94>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 93>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 92>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 91>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 90>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 89>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 88>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 87>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 86>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 85>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 84>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 83>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 82>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 81>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 80>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 79>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 78>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 77>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 76>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 75>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 74>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 73>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 72>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 71>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 70>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 69>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 68>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 67>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 66>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 65>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 64>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 63>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 62>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 61>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 60>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 59>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 58>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 57>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 56>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 55>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 54>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 53>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 52>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 51>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 50>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 49>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 48>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 47>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 46>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 45>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 44>",
+   "total": 3,
+   "web": 2,
+   "api": 1
+  },
+  {
+   "date": "<today - 43>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 42>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 41>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 40>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 39>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 38>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 37>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 36>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 35>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 34>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 33>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 32>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 31>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 30>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 29>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 28>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 27>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 26>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 25>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 24>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 23>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 22>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 21>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 20>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 19>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 18>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 17>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 16>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 15>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 14>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 13>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 12>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 11>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 10>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 9>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 8>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 7>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 6>",
+   "total": 19,
+   "web": 13,
+   "api": 6
+  },
+  {
+   "date": "<today - 5>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 4>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 3>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 2>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 1>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 0>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  }
+ ],
+ "by_source": {
+  "web": 267,
+  "api": 133
+ },
+ "by_device": {
+  "desktop": 115,
+  "mobile": 114,
+  "tablet": 114,
+  "unknown": 57
+ },
+ "top_referrers": [
+  {
+   "referrer": "google.com",
+   "count": 73
+  },
+  {
+   "referrer": "linkedin.com",
+   "count": 73
+  },
+  {
+   "referrer": "x.com",
+   "count": 73
+  }
+ ],
+ "engagement": {
+  "total_sessions": 150,
+  "avg_time_on_page": 6,
+  "avg_scroll_depth": 42,
+  "pdf_downloads": 38,
+  "email_clicks": 30,
+  "phone_clicks": 25,
+  "top_sections": [
+   {
+    "section": "about",
+    "count": 112
+   },
+   {
+    "section": "skills",
+    "count": 38
+   },
+   {
+    "section": "experience",
+    "count": 37
+   }
+  ],
+  "top_links_clicked": [
+   {
+    "link": "GitHub",
+    "count": 63
+   },
+   {
+    "link": "LinkedIn",
+    "count": 38
+   },
+   {
+    "link": "Mail",
+    "count": 25
+   },
+   {
+    "link": "a",
+    "count": 25
+   },
+   {
+    "link": "b",
+    "count": 25
+   },
+   {
+    "link": "c",
+    "count": 25
+   },
+   {
+    "link": "d",
+    "count": 25
+   },
+   {
+    "link": "e",
+    "count": 25
+   },
+   {
+    "link": "f",
+    "count": 25
+   },
+   {
+    "link": "g",
+    "count": 25
+   }
+  ],
+  "by_language": [
+   {
+    "language": "de",
+    "count": 45
+   },
+   {
+    "language": "en-US",
+    "count": 45
+   },
+   {
+    "language": "uk",
+    "count": 30
+   }
+  ],
+  "by_timezone": [
+   {
+    "timezone": "Europe/Kyiv",
+    "count": 41
+   },
+   {
+    "timezone": "UTC",
+    "count": 41
+   },
+   {
+    "timezone": "America/New_York",
+    "count": 27
+   }
+  ],
+  "by_color_scheme": {
+   "dark": 83,
+   "light": 34,
+   "unknown": 33
+  },
+  "by_connection": {
+   "3g": 43,
+   "4g": 43,
+   "unknown": 21
+  },
+  "top_resolutions": [
+   {
+    "resolution": "1100x750",
+    "count": 8
+   },
+   {
+    "resolution": "1200x800",
+    "count": 8
+   },
+   {
+    "resolution": "1400x750",
+    "count": 7
+   },
+   {
+    "resolution": "1500x800",
+    "count": 7
+   },
+   {
+    "resolution": "1000x750",
+    "count": 7
+   }
+  ]
+ }
+}
+
+>>> GET /api/v1/pwbunits/mine/analytics/?period=x as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "total_views": 277,
+ "unique_visitors": 4,
+ "web_views": 185,
+ "api_views": 92,
+ "all_time_total": 400,
+ "period_days": 30,
+ "views_over_time": [
+  {
+   "date": "<today - 29>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 28>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 27>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 26>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 25>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 24>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 23>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 22>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 21>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 20>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 19>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 18>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 17>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 16>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 15>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 14>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 13>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 12>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 11>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 10>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 9>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 8>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 7>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 6>",
+   "total": 19,
+   "web": 13,
+   "api": 6
+  },
+  {
+   "date": "<today - 5>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 4>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 3>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 2>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 1>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 0>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  }
+ ],
+ "by_source": {
+  "web": 185,
+  "api": 92
+ },
+ "by_device": {
+  "desktop": 79,
+  "mobile": 79,
+  "tablet": 79,
+  "unknown": 40
+ },
+ "top_referrers": [
+  {
+   "referrer": "google.com",
+   "count": 51
+  },
+  {
+   "referrer": "linkedin.com",
+   "count": 50
+  },
+  {
+   "referrer": "x.com",
+   "count": 50
+  }
+ ],
+ "engagement": {
+  "total_sessions": 136,
+  "avg_time_on_page": 6,
+  "avg_scroll_depth": 42,
+  "pdf_downloads": 34,
+  "email_clicks": 28,
+  "phone_clicks": 23,
+  "top_sections": [
+   {
+    "section": "about",
+    "count": 102
+   },
+   {
+    "section": "skills",
+    "count": 34
+   },
+   {
+    "section": "experience",
+    "count": 34
+   }
+  ],
+  "top_links_clicked": [
+   {
+    "link": "GitHub",
+    "count": 57
+   },
+   {
+    "link": "LinkedIn",
+    "count": 34
+   },
+   {
+    "link": "Mail",
+    "count": 23
+   },
+   {
+    "link": "a",
+    "count": 22
+   },
+   {
+    "link": "b",
+    "count": 22
+   },
+   {
+    "link": "c",
+    "count": 22
+   },
+   {
+    "link": "d",
+    "count": 22
+   },
+   {
+    "link": "e",
+    "count": 22
+   },
+   {
+    "link": "f",
+    "count": 22
+   },
+   {
+    "link": "g",
+    "count": 22
+   }
+  ],
+  "by_language": [
+   {
+    "language": "de",
+    "count": 41
+   },
+   {
+    "language": "en-US",
+    "count": 41
+   },
+   {
+    "language": "uk",
+    "count": 27
+   }
+  ],
+  "by_timezone": [
+   {
+    "timezone": "Europe/Kyiv",
+    "count": 37
+   },
+   {
+    "timezone": "UTC",
+    "count": 37
+   },
+   {
+    "timezone": "America/New_York",
+    "count": 25
+   }
+  ],
+  "by_color_scheme": {
+   "dark": 76,
+   "light": 30,
+   "unknown": 30
+  },
+  "by_connection": {
+   "3g": 39,
+   "4g": 39,
+   "unknown": 19
+  },
+  "top_resolutions": [
+   {
+    "resolution": "1100x750",
+    "count": 7
+   },
+   {
+    "resolution": "1200x800",
+    "count": 7
+   },
+   {
+    "resolution": "1400x750",
+    "count": 7
+   },
+   {
+    "resolution": "1500x800",
+    "count": 7
+   },
+   {
+    "resolution": "1000x750",
+    "count": 7
+   }
+  ]
+ }
+}
+
+>>> GET /api/v1/pwbunits/mine/analytics/?period= as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "total_views": 277,
+ "unique_visitors": 4,
+ "web_views": 185,
+ "api_views": 92,
+ "all_time_total": 400,
+ "period_days": 30,
+ "views_over_time": [
+  {
+   "date": "<today - 29>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 28>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 27>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 26>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 25>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 24>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 23>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 22>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 21>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 20>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 19>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 18>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 17>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 16>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 15>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 14>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 13>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 12>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 11>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 10>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 9>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 8>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 7>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 6>",
+   "total": 19,
+   "web": 13,
+   "api": 6
+  },
+  {
+   "date": "<today - 5>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 4>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 3>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 2>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 1>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 0>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  }
+ ],
+ "by_source": {
+  "web": 185,
+  "api": 92
+ },
+ "by_device": {
+  "desktop": 79,
+  "mobile": 79,
+  "tablet": 79,
+  "unknown": 40
+ },
+ "top_referrers": [
+  {
+   "referrer": "google.com",
+   "count": 51
+  },
+  {
+   "referrer": "linkedin.com",
+   "count": 50
+  },
+  {
+   "referrer": "x.com",
+   "count": 50
+  }
+ ],
+ "engagement": {
+  "total_sessions": 136,
+  "avg_time_on_page": 6,
+  "avg_scroll_depth": 42,
+  "pdf_downloads": 34,
+  "email_clicks": 28,
+  "phone_clicks": 23,
+  "top_sections": [
+   {
+    "section": "about",
+    "count": 102
+   },
+   {
+    "section": "skills",
+    "count": 34
+   },
+   {
+    "section": "experience",
+    "count": 34
+   }
+  ],
+  "top_links_clicked": [
+   {
+    "link": "GitHub",
+    "count": 57
+   },
+   {
+    "link": "LinkedIn",
+    "count": 34
+   },
+   {
+    "link": "Mail",
+    "count": 23
+   },
+   {
+    "link": "a",
+    "count": 22
+   },
+   {
+    "link": "b",
+    "count": 22
+   },
+   {
+    "link": "c",
+    "count": 22
+   },
+   {
+    "link": "d",
+    "count": 22
+   },
+   {
+    "link": "e",
+    "count": 22
+   },
+   {
+    "link": "f",
+    "count": 22
+   },
+   {
+    "link": "g",
+    "count": 22
+   }
+  ],
+  "by_language": [
+   {
+    "language": "de",
+    "count": 41
+   },
+   {
+    "language": "en-US",
+    "count": 41
+   },
+   {
+    "language": "uk",
+    "count": 27
+   }
+  ],
+  "by_timezone": [
+   {
+    "timezone": "Europe/Kyiv",
+    "count": 37
+   },
+   {
+    "timezone": "UTC",
+    "count": 37
+   },
+   {
+    "timezone": "America/New_York",
+    "count": 25
+   }
+  ],
+  "by_color_scheme": {
+   "dark": 76,
+   "light": 30,
+   "unknown": 30
+  },
+  "by_connection": {
+   "3g": 39,
+   "4g": 39,
+   "unknown": 19
+  },
+  "top_resolutions": [
+   {
+    "resolution": "1100x750",
+    "count": 7
+   },
+   {
+    "resolution": "1200x800",
+    "count": 7
+   },
+   {
+    "resolution": "1400x750",
+    "count": 7
+   },
+   {
+    "resolution": "1500x800",
+    "count": 7
+   },
+   {
+    "resolution": "1000x750",
+    "count": 7
+   }
+  ]
+ }
+}
+
+>>> GET /api/v1/pwbunits/mine/analytics/?period=7.5 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "total_views": 277,
+ "unique_visitors": 4,
+ "web_views": 185,
+ "api_views": 92,
+ "all_time_total": 400,
+ "period_days": 30,
+ "views_over_time": [
+  {
+   "date": "<today - 29>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 28>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 27>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 26>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 25>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 24>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 23>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 22>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 21>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 20>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 19>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 18>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 17>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 16>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 15>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 14>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 13>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 12>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 11>",
+   "total": 10,
+   "web": 6,
+   "api": 4
+  },
+  {
+   "date": "<today - 10>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 9>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 8>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 7>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 6>",
+   "total": 19,
+   "web": 13,
+   "api": 6
+  },
+  {
+   "date": "<today - 5>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 4>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 3>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 2>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 1>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 0>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  }
+ ],
+ "by_source": {
+  "web": 185,
+  "api": 92
+ },
+ "by_device": {
+  "desktop": 79,
+  "mobile": 79,
+  "tablet": 79,
+  "unknown": 40
+ },
+ "top_referrers": [
+  {
+   "referrer": "google.com",
+   "count": 51
+  },
+  {
+   "referrer": "linkedin.com",
+   "count": 50
+  },
+  {
+   "referrer": "x.com",
+   "count": 50
+  }
+ ],
+ "engagement": {
+  "total_sessions": 136,
+  "avg_time_on_page": 6,
+  "avg_scroll_depth": 42,
+  "pdf_downloads": 34,
+  "email_clicks": 28,
+  "phone_clicks": 23,
+  "top_sections": [
+   {
+    "section": "about",
+    "count": 102
+   },
+   {
+    "section": "skills",
+    "count": 34
+   },
+   {
+    "section": "experience",
+    "count": 34
+   }
+  ],
+  "top_links_clicked": [
+   {
+    "link": "GitHub",
+    "count": 57
+   },
+   {
+    "link": "LinkedIn",
+    "count": 34
+   },
+   {
+    "link": "Mail",
+    "count": 23
+   },
+   {
+    "link": "a",
+    "count": 22
+   },
+   {
+    "link": "b",
+    "count": 22
+   },
+   {
+    "link": "c",
+    "count": 22
+   },
+   {
+    "link": "d",
+    "count": 22
+   },
+   {
+    "link": "e",
+    "count": 22
+   },
+   {
+    "link": "f",
+    "count": 22
+   },
+   {
+    "link": "g",
+    "count": 22
+   }
+  ],
+  "by_language": [
+   {
+    "language": "de",
+    "count": 41
+   },
+   {
+    "language": "en-US",
+    "count": 41
+   },
+   {
+    "language": "uk",
+    "count": 27
+   }
+  ],
+  "by_timezone": [
+   {
+    "timezone": "Europe/Kyiv",
+    "count": 37
+   },
+   {
+    "timezone": "UTC",
+    "count": 37
+   },
+   {
+    "timezone": "America/New_York",
+    "count": 25
+   }
+  ],
+  "by_color_scheme": {
+   "dark": 76,
+   "light": 30,
+   "unknown": 30
+  },
+  "by_connection": {
+   "3g": 39,
+   "4g": 39,
+   "unknown": 19
+  },
+  "top_resolutions": [
+   {
+    "resolution": "1100x750",
+    "count": 7
+   },
+   {
+    "resolution": "1200x800",
+    "count": 7
+   },
+   {
+    "resolution": "1400x750",
+    "count": 7
+   },
+   {
+    "resolution": "1500x800",
+    "count": 7
+   },
+   {
+    "resolution": "1000x750",
+    "count": 7
+   }
+  ]
+ }
+}
+
+>>> GET /api/v1/pwbunits/mine/analytics/?period=+9 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "total_views": 83,
+ "unique_visitors": 4,
+ "web_views": 56,
+ "api_views": 27,
+ "all_time_total": 400,
+ "period_days": 9,
+ "views_over_time": [
+  {
+   "date": "<today - 8>",
+   "total": 18,
+   "web": 12,
+   "api": 6
+  },
+  {
+   "date": "<today - 7>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 6>",
+   "total": 19,
+   "web": 13,
+   "api": 6
+  },
+  {
+   "date": "<today - 5>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 4>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 3>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 2>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 1>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 0>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  }
+ ],
+ "by_source": {
+  "web": 56,
+  "api": 27
+ },
+ "by_device": {
+  "desktop": 24,
+  "mobile": 24,
+  "tablet": 23,
+  "unknown": 12
+ },
+ "top_referrers": [
+  {
+   "referrer": "google.com",
+   "count": 15
+  },
+  {
+   "referrer": "linkedin.com",
+   "count": 15
+  },
+  {
+   "referrer": "x.com",
+   "count": 15
+  }
+ ],
+ "engagement": {
+  "total_sessions": 41,
+  "avg_time_on_page": 6,
+  "avg_scroll_depth": 20,
+  "pdf_downloads": 11,
+  "email_clicks": 9,
+  "phone_clicks": 7,
+  "top_sections": [
+   {
+    "section": "about",
+    "count": 31
+   },
+   {
+    "section": "skills",
+    "count": 11
+   },
+   {
+    "section": "experience",
+    "count": 10
+   }
+  ],
+  "top_links_clicked": [
+   {
+    "link": "GitHub",
+    "count": 17
+   },
+   {
+    "link": "LinkedIn",
+    "count": 10
+   },
+   {
+    "link": "Mail",
+    "count": 7
+   },
+   {
+    "link": "a",
+    "count": 7
+   },
+   {
+    "link": "b",
+    "count": 7
+   },
+   {
+    "link": "c",
+    "count": 7
+   },
+   {
+    "link": "d",
+    "count": 7
+   },
+   {
+    "link": "e",
+    "count": 7
+   },
+   {
+    "link": "f",
+    "count": 7
+   },
+   {
+    "link": "g",
+    "count": 7
+   }
+  ],
+  "by_language": [
+   {
+    "language": "en-US",
+    "count": 13
+   },
+   {
+    "language": "de",
+    "count": 12
+   },
+   {
+    "language": "uk",
+    "count": 8
+   }
+  ],
+  "by_timezone": [
+   {
+    "timezone": "Europe/Kyiv",
+    "count": 11
+   },
+   {
+    "timezone": "UTC",
+    "count": 11
+   },
+   {
+    "timezone": "America/New_York",
+    "count": 8
+   }
+  ],
+  "by_color_scheme": {
+   "dark": 23,
+   "light": 9,
+   "unknown": 9
+  },
+  "by_connection": {
+   "3g": 12,
+   "4g": 12,
+   "unknown": 6
+  },
+  "top_resolutions": [
+   {
+    "resolution": "1100x750",
+    "count": 2
+   },
+   {
+    "resolution": "1200x800",
+    "count": 2
+   },
+   {
+    "resolution": "1300x700",
+    "count": 2
+   },
+   {
+    "resolution": "1400x750",
+    "count": 2
+   },
+   {
+    "resolution": "1500x800",
+    "count": 2
+   }
+  ]
+ }
+}
+
+>>> GET /api/v1/pwbunits/mine/analytics/?period=-5 as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "total_views": 65,
+ "unique_visitors": 4,
+ "web_views": 44,
+ "api_views": 21,
+ "all_time_total": 400,
+ "period_days": 7,
+ "views_over_time": [
+  {
+   "date": "<today - 6>",
+   "total": 19,
+   "web": 13,
+   "api": 6
+  },
+  {
+   "date": "<today - 5>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 4>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 3>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 2>",
+   "total": 10,
+   "web": 7,
+   "api": 3
+  },
+  {
+   "date": "<today - 1>",
+   "total": 9,
+   "web": 6,
+   "api": 3
+  },
+  {
+   "date": "<today - 0>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  }
+ ],
+ "by_source": {
+  "web": 44,
+  "api": 21
+ },
+ "by_device": {
+  "desktop": 19,
+  "mobile": 19,
+  "tablet": 18,
+  "unknown": 9
+ },
+ "top_referrers": [
+  {
+   "referrer": "google.com",
+   "count": 12
+  },
+  {
+   "referrer": "linkedin.com",
+   "count": 12
+  },
+  {
+   "referrer": "x.com",
+   "count": 12
+  }
+ ],
+ "engagement": {
+  "total_sessions": 32,
+  "avg_time_on_page": 6,
+  "avg_scroll_depth": 16,
+  "pdf_downloads": 8,
+  "email_clicks": 7,
+  "phone_clicks": 6,
+  "top_sections": [
+   {
+    "section": "about",
+    "count": 24
+   },
+   {
+    "section": "skills",
+    "count": 8
+   },
+   {
+    "section": "experience",
+    "count": 8
+   }
+  ],
+  "top_links_clicked": [
+   {
+    "link": "GitHub",
+    "count": 13
+   },
+   {
+    "link": "LinkedIn",
+    "count": 8
+   },
+   {
+    "link": "Mail",
+    "count": 6
+   },
+   {
+    "link": "a",
+    "count": 5
+   },
+   {
+    "link": "b",
+    "count": 5
+   },
+   {
+    "link": "c",
+    "count": 5
+   },
+   {
+    "link": "d",
+    "count": 5
+   },
+   {
+    "link": "e",
+    "count": 5
+   },
+   {
+    "link": "f",
+    "count": 5
+   },
+   {
+    "link": "g",
+    "count": 5
+   }
+  ],
+  "by_language": [
+   {
+    "language": "de",
+    "count": 10
+   },
+   {
+    "language": "en-US",
+    "count": 10
+   },
+   {
+    "language": "uk",
+    "count": 6
+   }
+  ],
+  "by_timezone": [
+   {
+    "timezone": "Europe/Kyiv",
+    "count": 9
+   },
+   {
+    "timezone": "UTC",
+    "count": 9
+   },
+   {
+    "timezone": "America/New_York",
+    "count": 6
+   }
+  ],
+  "by_color_scheme": {
+   "dark": 18,
+   "light": 7,
+   "unknown": 7
+  },
+  "by_connection": {
+   "3g": 9,
+   "4g": 9,
+   "unknown": 5
+  },
+  "top_resolutions": [
+   {
+    "resolution": "1100x750",
+    "count": 2
+   },
+   {
+    "resolution": "1200x800",
+    "count": 2
+   },
+   {
+    "resolution": "1300x700",
+    "count": 2
+   },
+   {
+    "resolution": "1400x750",
+    "count": 2
+   },
+   {
+    "resolution": "1500x800",
+    "count": 2
+   }
+  ]
+ }
+}
+
+>>> GET /api/v1/pwbunits/quiet/analytics/ as owner
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "total_views": 0,
+ "unique_visitors": 0,
+ "web_views": 0,
+ "api_views": 0,
+ "all_time_total": 0,
+ "period_days": 30,
+ "views_over_time": [
+  {
+   "date": "<today - 29>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 28>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 27>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 26>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 25>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 24>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 23>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 22>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 21>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 20>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 19>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 18>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 17>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 16>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 15>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 14>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 13>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 12>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 11>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 10>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 9>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 8>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 7>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 6>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 5>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 4>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 3>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 2>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 1>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  },
+  {
+   "date": "<today - 0>",
+   "total": 0,
+   "web": 0,
+   "api": 0
+  }
+ ],
+ "by_source": {
+  "web": 0,
+  "api": 0
+ },
+ "by_device": {},
+ "top_referrers": [],
+ "engagement": {
+  "total_sessions": 0,
+  "avg_time_on_page": null,
+  "avg_scroll_depth": null,
+  "pdf_downloads": 0,
+  "email_clicks": 0,
+  "phone_clicks": 0,
+  "top_sections": [],
+  "top_links_clicked": [],
+  "by_language": [],
+  "by_timezone": [],
+  "by_color_scheme": {},
+  "by_connection": {},
+  "top_resolutions": []
+ }
+}
+
+>>> GET /api/v1/pwbunits/mine/analytics/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> GET /api/v1/pwbunits/mine/analytics/ as other
+<<< 403
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> GET /api/v1/pwbunits/missing/analytics/ as owner
+<<< 404
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No PWBUnit matches the given query."}
+
+>>> POST /api/v1/pwbunits/mine/analytics/ as owner
+<<< 405
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"POST\" not allowed."}
+

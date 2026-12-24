@@ -1,0 +1,440 @@
+>>> POST /api/v1/pwbunits/ as owner
+    {"unit_name": "mine", "first_name": "A", "last_name": "B", "headline": "H", "email": "a@b.com"}
+<<< 201
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "mine",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    {}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    {"source": "web", "referrer": "https://www.Google.com/search?q=1"}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    {"referrer": "http://news.example.org:8080/x"}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    {"referrer": "no address"}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    {"referrer": "https://user:pw@www.example.org/"}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    {"referrer": "https://xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.com/"}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    {"referrer": ""}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    {"referrer": null}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    {
+<<< 400
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"JSON parse error - Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    Referer: https://www.linkedin.com/feed/
+    {}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    (application/x-www-form-urlencoded) "referrer=https%3A%2F%2Fform.example.org%2F"
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as owner
+    {}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> GET /api/v1/pwbunits/mine/track/ as nobody
+<<< 405
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"GET\" not allowed."}
+
+>>> POST /api/v1/pwbunits/missing/track/ as nobody
+    {}
+<<< 404
+    Content-Type: application/json
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No PWBUnit matches the given query."}
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    User-Agent: Googlebot/2.1
+    {}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    User-Agent: curl/8.0
+    {}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    User-Agent: HeadlessChrome/120
+    {}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    User-Agent: Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148
+    {}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    User-Agent: Mozilla/5.0 (iPad; CPU OS 17_0)
+    {}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    User-Agent: Mozilla/5.0 (Linux; Android 14; Pixel) Mobile
+    {}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    User-Agent: Mozilla/5.0 (Linux; Android 14; Tablet)
+    {}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    User-Agent: Something
+    {}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+>>> POST /api/v1/pwbunits/mine/track/ as nobody
+    User-Agent: 
+    {}
+<<< 204
+    Allow: OPTIONS, POST
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+
+=== reads with an API key count
+
+>>> GET /api/v1/pwbunits/mine/ as nobody with a key
+    Referer: https://site.example.org/me
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "mine",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> GET /api/v1/pwbunits/mine/ as owner
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "mine",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> GET /api/v1/pwbunits/mine/ as nobody
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "mine",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
+>>> GET /api/v1/pwbunits/mine/ as nobody with a key
+    User-Agent: python-requests/2
+<<< 200
+    Content-Type: application/json
+    Allow: DELETE, GET, HEAD, OPTIONS, PATCH, PUT
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "unit_name": "mine",
+ "first_name": "A",
+ "last_name": "B",
+ "headline": "H",
+ "email": "a@b.com",
+ "phone": null,
+ "location": null,
+ "about": null,
+ "template": "classic",
+ "pdf_resume": null,
+ "skills": [],
+ "links": [],
+ "languages": [],
+ "experience_units": [],
+ "education_units": [],
+ "portfolio_items": [],
+ "certifications": [],
+ "awards": [],
+ "custom_sections": [],
+ "photos": []
+}
+
++++ pwb_pwbunitview
+    {"id": 1, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 2, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 3, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "google.com", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 4, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "news.example.org:8080", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 5, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 6, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "user:pw@www.example.org", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 7, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 8, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 9, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 10, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "linkedin.com", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 11, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "form.example.org", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 12, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 13, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "", "timestamp": "<time+00:00>", "device_type": "mobile", "pwb_unit_id": 1}
+    {"id": 14, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "", "timestamp": "<time+00:00>", "device_type": "tablet", "pwb_unit_id": 1}
+    {"id": 15, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "", "timestamp": "<time+00:00>", "device_type": "mobile", "pwb_unit_id": 1}
+    {"id": 16, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "", "timestamp": "<time+00:00>", "device_type": "tablet", "pwb_unit_id": 1}
+    {"id": 17, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 18, "source": "web", "ip_hash": "sha256 of the visitor's address", "referrer": "", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+    {"id": 19, "source": "api", "ip_hash": "sha256 of the visitor's address", "referrer": "site.example.org", "timestamp": "<time+00:00>", "device_type": "desktop", "pwb_unit_id": 1}
+

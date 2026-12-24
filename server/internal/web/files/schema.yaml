@@ -1,0 +1,2706 @@
+openapi: 3.0.3
+info:
+  title: PWB(Personal Website Builder) API
+  version: 1.0.0
+  description: API documentation for Personal Website Builder
+paths:
+  /api/v1/admin/register/:
+    post:
+      operationId: admin_register_create
+      description: Register an admin.
+      summary: Register admin
+      tags:
+      - registration
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminRegisterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminRegisterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminRegisterRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      - {}
+      responses:
+        '201':
+          description: Admin registered successfully
+        '400':
+          description: Validation error
+  /api/v1/ping/:
+    get:
+      operationId: ping_retrieve
+      description: Returns API health status
+      summary: Health check
+      tags:
+      - health
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/pwbunits/:
+    get:
+      operationId: pwbunits_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - pwbunits
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPWBUnitListList'
+          description: ''
+    post:
+      operationId: pwbunits_create
+      tags:
+      - pwbunits
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PWBUnitCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PWBUnitCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PWBUnitCreateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PWBUnitCreate'
+          description: ''
+  /api/v1/pwbunits/{unit_name}/:
+    get:
+      operationId: pwbunits_retrieve
+      parameters:
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - pwbunits
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PWBUnit'
+          description: ''
+    put:
+      operationId: pwbunits_update
+      parameters:
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - pwbunits
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PWBUnitUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PWBUnitUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PWBUnitUpdateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PWBUnitUpdate'
+          description: ''
+    patch:
+      operationId: pwbunits_partial_update
+      parameters:
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - pwbunits
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPWBUnitUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPWBUnitUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPWBUnitUpdateRequest'
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PWBUnitUpdate'
+          description: ''
+    delete:
+      operationId: pwbunits_destroy
+      parameters:
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - pwbunits
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/pwbunits/{unit_name}/analytics/:
+    get:
+      operationId: pwbunits_analytics_retrieve
+      description: |-
+        Returns view counts, time-series data, source/device breakdown, and top referrers for the authenticated owner's PWBUnit.
+
+        Also returns an `engagement` object with rich browser-collected metrics (avg time on page, scroll depth, CTA clicks, section popularity, etc.) derived from the `/track-engagement/` beacon endpoint.
+
+        Query params:
+        - `period` (int, 7–365, default 30): number of days to aggregate
+      summary: Get analytics for a PWBUnit
+      parameters:
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - analytics
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Analytics data including engagement metrics
+        '403':
+          description: Not the owner
+  /api/v1/pwbunits/{unit_name}/certifications/{id}/image/:
+    post:
+      operationId: pwbunits_certifications_image_create
+      description: Upload or replace the image for a specific Certification.
+      summary: Upload certification image
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - media
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Returns updated image URL
+        '400':
+          description: No file or unsupported format
+        '403':
+          description: Not the owner
+    delete:
+      operationId: pwbunits_certifications_image_destroy
+      summary: Remove certification image
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - media
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          description: Not the owner
+  /api/v1/pwbunits/{unit_name}/education-units/{id}/image/:
+    post:
+      operationId: pwbunits_education_units_image_create
+      description: Upload or replace the image for a specific EducationUnit.
+      summary: Upload education unit image
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - media
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Returns updated image URL
+        '400':
+          description: No file or unsupported format
+        '403':
+          description: Not the owner
+    delete:
+      operationId: pwbunits_education_units_image_destroy
+      summary: Remove education unit image
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - media
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          description: Not the owner
+  /api/v1/pwbunits/{unit_name}/pdf-resume/:
+    post:
+      operationId: pwbunits_pdf_resume_create
+      description: Upload or replace the PDF resume for a PWBUnit. Send as multipart/form-data
+        with field `file`.
+      summary: Upload PDF resume
+      parameters:
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - media
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Upload successful, returns download URL
+        '400':
+          description: No file or not a PDF
+        '403':
+          description: Not the owner
+    delete:
+      operationId: pwbunits_pdf_resume_destroy
+      summary: Remove PDF resume
+      parameters:
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - media
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          description: Not the owner
+  /api/v1/pwbunits/{unit_name}/photos/:
+    get:
+      operationId: pwbunits_photos_list
+      description: List all photos for the authenticated owner's PWBUnit.
+      summary: List photos
+      parameters:
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - media
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Photo'
+          description: ''
+    post:
+      operationId: pwbunits_photos_create
+      description: Upload a photo for a PWBUnit. Send as multipart/form-data with
+        field `image`. Optionally pass `is_main=true` to mark it as the main photo.
+      summary: Upload photo
+      parameters:
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - media
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Photo'
+          description: ''
+        '400':
+          description: No file or unsupported format
+        '403':
+          description: Not the owner
+  /api/v1/pwbunits/{unit_name}/photos/{id}/:
+    patch:
+      operationId: pwbunits_photos_partial_update
+      description: Update a photo's `is_main` flag. Setting to true demotes all other
+        photos.
+      summary: Set photo as main
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - media
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Photo'
+          description: ''
+        '403':
+          description: Not the owner
+    delete:
+      operationId: pwbunits_photos_destroy
+      summary: Delete photo
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - media
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          description: Not the owner
+  /api/v1/pwbunits/{unit_name}/portfolio-items/{id}/image/:
+    post:
+      operationId: pwbunits_portfolio_items_image_create
+      description: Upload or replace the image for a specific PortfolioItem.
+      summary: Upload portfolio item image
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - media
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Returns updated image URL
+        '400':
+          description: No file or unsupported format
+        '403':
+          description: Not the owner
+    delete:
+      operationId: pwbunits_portfolio_items_image_destroy
+      summary: Remove portfolio item image
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - media
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '204':
+          description: No response body
+        '403':
+          description: Not the owner
+  /api/v1/pwbunits/{unit_name}/track/:
+    post:
+      operationId: pwbunits_track_create
+      description: Called by the public CV template to record a web visit.
+      summary: Record a PWBUnit view
+      parameters:
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - analytics
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+        '404':
+          description: Unit not found
+  /api/v1/pwbunits/{unit_name}/track-engagement/:
+    post:
+      operationId: pwbunits_track_engagement_create
+      description: |-
+        Public endpoint. Called by the CV template page via `navigator.sendBeacon` when the visitor leaves or after a defined engagement interval.
+
+        All body fields are **optional** — send only what the browser has available. The server fills in device type and IP hash from the request headers.
+
+        ### When to call
+        - On `pagehide` / `beforeunload` (use `navigator.sendBeacon` — survives tab close).
+        - Optionally also after 45 s on page (to capture partial data for bounced sessions).
+
+        ### Session ID
+        Generate a UUID on page load and store it in `sessionStorage` under key `pwb_session`. Include it in every call so the analytics API can correlate the engagement record with the matching view record.
+
+        ### Scroll depth
+        Track the maximum `window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100` achieved during the visit. Clamp to 0–100.
+
+        ### Sections viewed
+        Use `IntersectionObserver` on the CV section root elements. Pass the section identifier string (e.g. `'experience'`, `'skills'`, `'portfolio'`) when it reaches ≥30% visibility.
+      summary: Record rich engagement data for a PWBUnit visit
+      parameters:
+      - in: path
+        name: unit_name
+        schema:
+          type: string
+        required: true
+      tags:
+      - analytics
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PWBUnitEngagementRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PWBUnitEngagementRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PWBUnitEngagementRequest'
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      - {}
+      responses:
+        '204':
+          description: Engagement recorded — no response body
+        '400':
+          description: Validation error
+        '404':
+          description: Unit not found
+        '429':
+          description: Rate limit exceeded
+  /api/v1/teammates/:
+    get:
+      operationId: teammates_list
+      summary: List all teammates
+      tags:
+      - teammates
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TeammateList'
+          description: ''
+  /api/v1/teammates/{id}/:
+    get:
+      operationId: teammates_retrieve
+      summary: Retrieve a teammate
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this teammate.
+        required: true
+      tags:
+      - teammates
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TeammateRetrieve'
+          description: ''
+  /api/v1/token/:
+    post:
+      operationId: token_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/v1/token/refresh/:
+    post:
+      operationId: token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/v1/user/api-key/:
+    get:
+      operationId: user_api_key_retrieve
+      description: Return the current API key for the authenticated user. The secret
+        is never returned after initial creation.
+      summary: Get API credentials
+      tags:
+      - api-credentials
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APICredential'
+          description: ''
+        '404':
+          description: No credentials found
+    post:
+      operationId: user_api_key_create
+      description: Generate a new API key and secret for the authenticated user. The
+        secret is returned **once** — store it securely. Returns 409 if active credentials
+        already exist; DELETE first or use /rotate/.
+      summary: Generate API credentials
+      tags:
+      - api-credentials
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APICredentialCreated'
+          description: ''
+        '409':
+          description: Credentials already exist
+    delete:
+      operationId: user_api_key_destroy
+      description: Permanently delete the API credentials for the authenticated user.
+      summary: Revoke API credentials
+      tags:
+      - api-credentials
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '204':
+          description: Revoked
+        '404':
+          description: No credentials found
+  /api/v1/user/api-key/rotate/:
+    post:
+      operationId: user_api_key_rotate_create
+      description: Generate a new secret for the existing API key. The new secret
+        is returned **once** — the old secret is immediately invalidated.
+      summary: Rotate API secret
+      tags:
+      - api-credentials
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/APICredentialCreated'
+          description: ''
+        '404':
+          description: No credentials found
+  /api/v1/user/change-password/:
+    post:
+      operationId: user_change_password_create
+      description: Change password.
+      summary: Change password
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Password changed.
+        '400':
+          description: Current password is wrong or new password is invalid.
+  /api/v1/user/my-info/:
+    get:
+      operationId: user_my_info_retrieve
+      description: Get your profile information.
+      summary: My Info
+      tags:
+      - users
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRetrieve'
+          description: ''
+        '401':
+          description: Unauthenticated
+    patch:
+      operationId: user_my_info_partial_update
+      description: Update your first name, last name, or profile picture. Send as
+        JSON or multipart/form-data.
+      summary: Update profile
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserUpdateRequest'
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRetrieve'
+          description: ''
+        '400':
+          description: Validation error
+  /api/v1/user/register/:
+    post:
+      operationId: user_register_create
+      description: Register a user.
+      summary: Register user
+      tags:
+      - registration
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRegisterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserRegisterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserRegisterRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - ApiKeyAuth: []
+      - {}
+      responses:
+        '201':
+          description: User registered successfully
+        '400':
+          description: Validation error
+components:
+  schemas:
+    APICredential:
+      type: object
+      properties:
+        key:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+      required:
+      - created_at
+      - is_active
+      - key
+    APICredentialCreated:
+      type: object
+      description: Response shape for POST and rotate — secret shown once.
+      properties:
+        key:
+          type: string
+        secret:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - created_at
+      - key
+      - secret
+    AdminRegisterRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        secret_code:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - email
+      - first_name
+      - last_name
+      - password
+      - secret_code
+    Award:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 150
+        issuer:
+          type: string
+          nullable: true
+          maxLength: 150
+        date:
+          type: string
+          format: date
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - title
+    AwardWrite:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 150
+        issuer:
+          type: string
+          nullable: true
+          maxLength: 150
+        date:
+          type: string
+          format: date
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - title
+    AwardWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        issuer:
+          type: string
+          nullable: true
+          maxLength: 150
+        date:
+          type: string
+          format: date
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - title
+    BlankEnum:
+      enum:
+      - ''
+    Certification:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 150
+        issuing_organization:
+          type: string
+          maxLength: 150
+        issue_date:
+          type: string
+          format: date
+          nullable: true
+        expiry_date:
+          type: string
+          format: date
+          nullable: true
+        credential_id:
+          type: string
+          nullable: true
+          maxLength: 100
+        credential_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        image:
+          type: string
+          readOnly: true
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - id
+      - image
+      - issuing_organization
+      - name
+    CertificationWrite:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          maxLength: 150
+        issuing_organization:
+          type: string
+          maxLength: 150
+        issue_date:
+          type: string
+          format: date
+          nullable: true
+        expiry_date:
+          type: string
+          format: date
+          nullable: true
+        credential_id:
+          type: string
+          nullable: true
+          maxLength: 100
+        credential_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - issuing_organization
+      - name
+    CertificationWriteRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        issuing_organization:
+          type: string
+          minLength: 1
+          maxLength: 150
+        issue_date:
+          type: string
+          format: date
+          nullable: true
+        expiry_date:
+          type: string
+          format: date
+          nullable: true
+        credential_id:
+          type: string
+          nullable: true
+          maxLength: 100
+        credential_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - issuing_organization
+      - name
+    ChangePasswordRequest:
+      type: object
+      properties:
+        current_password:
+          type: string
+          writeOnly: true
+          minLength: 1
+        new_password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - current_password
+      - new_password
+    ColorSchemeEnum:
+      enum:
+      - dark
+      - light
+      - unknown
+      type: string
+      description: "* `dark` - dark\n* `light` - light\n* `unknown` - unknown\n* ``
+        - "
+    ConnectionTypeEnum:
+      enum:
+      - 4g
+      - 3g
+      - 2g
+      - slow-2g
+      - unknown
+      type: string
+      description: "* `4g` - 4g\n* `3g` - 3g\n* `2g` - 2g\n* `slow-2g` - slow-2g\n*
+        `unknown` - unknown\n* `` - "
+    CustomSection:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 150
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomSectionItem'
+      required:
+      - items
+      - title
+    CustomSectionItem:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 150
+        subtitle:
+          type: string
+          nullable: true
+          maxLength: 150
+        from_date:
+          type: string
+          format: date
+          nullable: true
+        to_date:
+          type: string
+          format: date
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - title
+    CustomSectionItemWrite:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 150
+        subtitle:
+          type: string
+          nullable: true
+          maxLength: 150
+        from_date:
+          type: string
+          format: date
+          nullable: true
+        to_date:
+          type: string
+          format: date
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - title
+    CustomSectionItemWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        subtitle:
+          type: string
+          nullable: true
+          maxLength: 150
+        from_date:
+          type: string
+          format: date
+          nullable: true
+        to_date:
+          type: string
+          format: date
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - title
+    CustomSectionWrite:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 150
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomSectionItemWrite'
+      required:
+      - title
+    CustomSectionWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomSectionItemWriteRequest'
+      required:
+      - title
+    EducationUnit:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        institution:
+          type: string
+          maxLength: 150
+        degree:
+          type: string
+          nullable: true
+          maxLength: 120
+        field_of_study:
+          type: string
+          nullable: true
+          maxLength: 120
+        location:
+          type: string
+          nullable: true
+          maxLength: 120
+        from_date:
+          type: string
+          format: date
+        to_date:
+          type: string
+          format: date
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        image:
+          type: string
+          readOnly: true
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - from_date
+      - id
+      - image
+      - institution
+    EducationUnitWrite:
+      type: object
+      properties:
+        institution:
+          type: string
+          maxLength: 150
+        degree:
+          type: string
+          nullable: true
+          maxLength: 120
+        field_of_study:
+          type: string
+          nullable: true
+          maxLength: 120
+        location:
+          type: string
+          nullable: true
+          maxLength: 120
+        from_date:
+          type: string
+          format: date
+        to_date:
+          type: string
+          format: date
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - from_date
+      - institution
+    EducationUnitWriteRequest:
+      type: object
+      properties:
+        institution:
+          type: string
+          minLength: 1
+          maxLength: 150
+        degree:
+          type: string
+          nullable: true
+          maxLength: 120
+        field_of_study:
+          type: string
+          nullable: true
+          maxLength: 120
+        location:
+          type: string
+          nullable: true
+          maxLength: 120
+        from_date:
+          type: string
+          format: date
+        to_date:
+          type: string
+          format: date
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - from_date
+      - institution
+    ExperienceUnit:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 120
+        organization:
+          type: string
+          nullable: true
+          maxLength: 120
+        location:
+          type: string
+          nullable: true
+          maxLength: 120
+        description:
+          type: string
+          nullable: true
+        from_date:
+          type: string
+          format: date
+        to_date:
+          type: string
+          format: date
+          nullable: true
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - from_date
+      - id
+      - title
+    ExperienceUnitWrite:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 120
+        organization:
+          type: string
+          nullable: true
+          maxLength: 120
+        location:
+          type: string
+          nullable: true
+          maxLength: 120
+        description:
+          type: string
+          nullable: true
+        from_date:
+          type: string
+          format: date
+        to_date:
+          type: string
+          format: date
+          nullable: true
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - from_date
+      - title
+    ExperienceUnitWriteRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        organization:
+          type: string
+          nullable: true
+          maxLength: 120
+        location:
+          type: string
+          nullable: true
+          maxLength: 120
+        description:
+          type: string
+          nullable: true
+        from_date:
+          type: string
+          format: date
+        to_date:
+          type: string
+          format: date
+          nullable: true
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - from_date
+      - title
+    Language:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        level:
+          $ref: '#/components/schemas/LanguageLevelEnum'
+      required:
+      - level
+      - name
+    LanguageLevelEnum:
+      enum:
+      - A1 Beginner
+      - A2 Elementary
+      - B1 Intermediate
+      - B2 Upper-Intermediate
+      - C1 Advanced
+      - C2 Advanced Proficiency
+      - Native
+      - Bilingual
+      type: string
+      description: |-
+        * `A1 Beginner` - A1 Beginner
+        * `A2 Elementary` - A2 Elementary
+        * `B1 Intermediate` - B1 Intermediate
+        * `B2 Upper-Intermediate` - B2 Upper-Intermediate
+        * `C1 Advanced` - C1 Advanced
+        * `C2 Advanced Proficiency` - C2 Advanced Proficiency
+        * `Native` - Native
+        * `Bilingual` - Bilingual
+    LanguageWrite:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        level:
+          $ref: '#/components/schemas/LanguageLevelEnum'
+      required:
+      - level
+      - name
+    LanguageWriteRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        level:
+          $ref: '#/components/schemas/LanguageLevelEnum'
+      required:
+      - level
+      - name
+    Link:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        url:
+          type: string
+          format: uri
+          maxLength: 200
+      required:
+      - name
+      - url
+    LinkList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        link:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+      required:
+      - id
+      - name
+    LinkWrite:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        url:
+          type: string
+          format: uri
+          maxLength: 200
+      required:
+      - name
+      - url
+    LinkWriteRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        url:
+          type: string
+          format: uri
+          minLength: 1
+          maxLength: 200
+      required:
+      - name
+      - url
+    NullEnum:
+      enum:
+      - null
+    PWBUnit:
+      type: object
+      properties:
+        unit_name:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        first_name:
+          type: string
+          maxLength: 63
+        last_name:
+          type: string
+          maxLength: 63
+        headline:
+          type: string
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          nullable: true
+          maxLength: 32
+        location:
+          type: string
+          nullable: true
+          maxLength: 120
+        about:
+          type: string
+          nullable: true
+        template:
+          $ref: '#/components/schemas/TemplateEnum'
+        pdf_resume:
+          type: string
+          readOnly: true
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/Skill'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+        languages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Language'
+        experience_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExperienceUnit'
+        education_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/EducationUnit'
+        portfolio_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioItem'
+        certifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/Certification'
+        awards:
+          type: array
+          items:
+            $ref: '#/components/schemas/Award'
+        custom_sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomSection'
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Photo'
+      required:
+      - awards
+      - certifications
+      - custom_sections
+      - education_units
+      - email
+      - experience_units
+      - first_name
+      - headline
+      - languages
+      - last_name
+      - links
+      - pdf_resume
+      - photos
+      - portfolio_items
+      - skills
+      - unit_name
+    PWBUnitCreate:
+      type: object
+      properties:
+        unit_name:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        first_name:
+          type: string
+          maxLength: 63
+        last_name:
+          type: string
+          maxLength: 63
+        headline:
+          type: string
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          nullable: true
+          maxLength: 32
+        location:
+          type: string
+          nullable: true
+          maxLength: 120
+        about:
+          type: string
+          nullable: true
+        template:
+          $ref: '#/components/schemas/TemplateEnum'
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillWrite'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/LinkWrite'
+        languages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageWrite'
+        experience_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExperienceUnitWrite'
+        education_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/EducationUnitWrite'
+        portfolio_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioItemWrite'
+        certifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/CertificationWrite'
+        awards:
+          type: array
+          items:
+            $ref: '#/components/schemas/AwardWrite'
+        custom_sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomSectionWrite'
+      required:
+      - email
+      - first_name
+      - headline
+      - last_name
+      - unit_name
+    PWBUnitCreateRequest:
+      type: object
+      properties:
+        unit_name:
+          type: string
+          minLength: 1
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 63
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 63
+        headline:
+          type: string
+          minLength: 1
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        phone:
+          type: string
+          nullable: true
+          maxLength: 32
+        location:
+          type: string
+          nullable: true
+          maxLength: 120
+        about:
+          type: string
+          nullable: true
+        template:
+          $ref: '#/components/schemas/TemplateEnum'
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillWriteRequest'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/LinkWriteRequest'
+        languages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageWriteRequest'
+        experience_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExperienceUnitWriteRequest'
+        education_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/EducationUnitWriteRequest'
+        portfolio_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioItemWriteRequest'
+        certifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/CertificationWriteRequest'
+        awards:
+          type: array
+          items:
+            $ref: '#/components/schemas/AwardWriteRequest'
+        custom_sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomSectionWriteRequest'
+      required:
+      - email
+      - first_name
+      - headline
+      - last_name
+      - unit_name
+    PWBUnitEngagementRequest:
+      type: object
+      description: Validates the payload from the browser engagement beacon. Every
+        field is optional.
+      properties:
+        session_id:
+          type: string
+          default: ''
+          maxLength: 64
+        referrer:
+          type: string
+          default: ''
+          maxLength: 200
+        page_url:
+          type: string
+          default: ''
+          maxLength: 500
+        time_on_page:
+          type: integer
+          maximum: 86400
+          minimum: 0
+          nullable: true
+        scroll_depth:
+          type: integer
+          maximum: 100
+          minimum: 0
+          nullable: true
+        screen_width:
+          type: integer
+          maximum: 10000
+          minimum: 0
+          nullable: true
+        screen_height:
+          type: integer
+          maximum: 10000
+          minimum: 0
+          nullable: true
+        viewport_width:
+          type: integer
+          maximum: 10000
+          minimum: 0
+          nullable: true
+        viewport_height:
+          type: integer
+          maximum: 10000
+          minimum: 0
+          nullable: true
+        language:
+          type: string
+          default: ''
+          maxLength: 20
+        timezone:
+          type: string
+          default: ''
+          maxLength: 60
+        color_scheme:
+          default: ''
+          oneOf:
+          - $ref: '#/components/schemas/ColorSchemeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        connection_type:
+          default: ''
+          oneOf:
+          - $ref: '#/components/schemas/ConnectionTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        pdf_downloaded:
+          type: boolean
+          default: false
+        email_clicked:
+          type: boolean
+          default: false
+        phone_clicked:
+          type: boolean
+          default: false
+        links_clicked:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 100
+          maxItems: 20
+        sections_viewed:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 50
+          maxItems: 20
+    PWBUnitList:
+      type: object
+      description: Lightweight summary for the list endpoint.
+      properties:
+        unit_name:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        first_name:
+          type: string
+          maxLength: 63
+        last_name:
+          type: string
+          maxLength: 63
+        headline:
+          type: string
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          nullable: true
+          maxLength: 32
+        location:
+          type: string
+          nullable: true
+          maxLength: 120
+        template:
+          $ref: '#/components/schemas/TemplateEnum'
+      required:
+      - email
+      - first_name
+      - headline
+      - last_name
+      - unit_name
+    PWBUnitUpdate:
+      type: object
+      properties:
+        first_name:
+          type: string
+          maxLength: 63
+        last_name:
+          type: string
+          maxLength: 63
+        headline:
+          type: string
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          nullable: true
+          maxLength: 32
+        location:
+          type: string
+          nullable: true
+          maxLength: 120
+        about:
+          type: string
+          nullable: true
+        template:
+          $ref: '#/components/schemas/TemplateEnum'
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillWrite'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/LinkWrite'
+        languages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageWrite'
+        experience_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExperienceUnitWrite'
+        education_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/EducationUnitWrite'
+        portfolio_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioItemWrite'
+        certifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/CertificationWrite'
+        awards:
+          type: array
+          items:
+            $ref: '#/components/schemas/AwardWrite'
+        custom_sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomSectionWrite'
+      required:
+      - email
+      - first_name
+      - headline
+      - last_name
+    PWBUnitUpdateRequest:
+      type: object
+      properties:
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 63
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 63
+        headline:
+          type: string
+          minLength: 1
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        phone:
+          type: string
+          nullable: true
+          maxLength: 32
+        location:
+          type: string
+          nullable: true
+          maxLength: 120
+        about:
+          type: string
+          nullable: true
+        template:
+          $ref: '#/components/schemas/TemplateEnum'
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillWriteRequest'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/LinkWriteRequest'
+        languages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageWriteRequest'
+        experience_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExperienceUnitWriteRequest'
+        education_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/EducationUnitWriteRequest'
+        portfolio_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioItemWriteRequest'
+        certifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/CertificationWriteRequest'
+        awards:
+          type: array
+          items:
+            $ref: '#/components/schemas/AwardWriteRequest'
+        custom_sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomSectionWriteRequest'
+      required:
+      - email
+      - first_name
+      - headline
+      - last_name
+    PaginatedPWBUnitListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PWBUnitList'
+    PatchedPWBUnitUpdateRequest:
+      type: object
+      properties:
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 63
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 63
+        headline:
+          type: string
+          minLength: 1
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        phone:
+          type: string
+          nullable: true
+          maxLength: 32
+        location:
+          type: string
+          nullable: true
+          maxLength: 120
+        about:
+          type: string
+          nullable: true
+        template:
+          $ref: '#/components/schemas/TemplateEnum'
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillWriteRequest'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/LinkWriteRequest'
+        languages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageWriteRequest'
+        experience_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExperienceUnitWriteRequest'
+        education_units:
+          type: array
+          items:
+            $ref: '#/components/schemas/EducationUnitWriteRequest'
+        portfolio_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioItemWriteRequest'
+        certifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/CertificationWriteRequest'
+        awards:
+          type: array
+          items:
+            $ref: '#/components/schemas/AwardWriteRequest'
+        custom_sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomSectionWriteRequest'
+    PatchedUserUpdateRequest:
+      type: object
+      properties:
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        profile_picture:
+          type: string
+          format: binary
+          nullable: true
+    Photo:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        image:
+          type: string
+          readOnly: true
+        is_main:
+          type: boolean
+      required:
+      - id
+      - image
+    PlanEnum:
+      enum:
+      - free
+      - pro
+      - pro_plus
+      - owner
+      type: string
+      description: |-
+        * `free` - Free
+        * `pro` - Pro
+        * `pro_plus` - Pro+
+        * `owner` - Owner
+    PortfolioItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 150
+        category:
+          type: string
+          nullable: true
+          maxLength: 100
+        description:
+          type: string
+          nullable: true
+        date:
+          type: string
+          format: date
+          nullable: true
+        image:
+          type: string
+          readOnly: true
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioItemLink'
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - id
+      - image
+      - links
+      - title
+    PortfolioItemLink:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        url:
+          type: string
+          format: uri
+          maxLength: 200
+      required:
+      - name
+      - url
+    PortfolioItemLinkWrite:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        url:
+          type: string
+          format: uri
+          maxLength: 200
+      required:
+      - name
+      - url
+    PortfolioItemLinkWriteRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        url:
+          type: string
+          format: uri
+          minLength: 1
+          maxLength: 200
+      required:
+      - name
+      - url
+    PortfolioItemWrite:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+          maxLength: 150
+        category:
+          type: string
+          nullable: true
+          maxLength: 100
+        description:
+          type: string
+          nullable: true
+        date:
+          type: string
+          format: date
+          nullable: true
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioItemLinkWrite'
+      required:
+      - title
+    PortfolioItemWriteRequest:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        category:
+          type: string
+          nullable: true
+          maxLength: 100
+        description:
+          type: string
+          nullable: true
+        date:
+          type: string
+          format: date
+          nullable: true
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioItemLinkWriteRequest'
+      required:
+      - title
+    ProjectRoleList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+      required:
+      - id
+      - name
+    Skill:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        category:
+          type: string
+          nullable: true
+          maxLength: 100
+        level:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/SkillLevelEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - name
+    SkillLevelEnum:
+      enum:
+      - Beginner
+      - Intermediate
+      - Advanced
+      - Expert
+      type: string
+      description: |-
+        * `Beginner` - Beginner
+        * `Intermediate` - Intermediate
+        * `Advanced` - Advanced
+        * `Expert` - Expert
+    SkillWrite:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        category:
+          type: string
+          nullable: true
+          maxLength: 100
+        level:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/SkillLevelEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - name
+    SkillWriteRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        category:
+          type: string
+          nullable: true
+          maxLength: 100
+        level:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/SkillLevelEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        order:
+          type: integer
+          maximum: 32767
+          minimum: 0
+      required:
+      - name
+    TeammateList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        first_name:
+          type: string
+          maxLength: 100
+        last_name:
+          type: string
+          maxLength: 100
+        photo:
+          type: string
+          readOnly: true
+        project_roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectRoleList'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/LinkList'
+      required:
+      - first_name
+      - id
+      - last_name
+      - links
+      - photo
+      - project_roles
+    TeammateRetrieve:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        first_name:
+          type: string
+          maxLength: 100
+        last_name:
+          type: string
+          maxLength: 100
+        photo:
+          type: string
+          readOnly: true
+        story:
+          type: string
+          nullable: true
+        project_roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectRoleList'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/LinkList'
+      required:
+      - first_name
+      - id
+      - last_name
+      - links
+      - photo
+      - project_roles
+    TemplateEnum:
+      enum:
+      - classic
+      - modern
+      - minimal
+      type: string
+      description: |-
+        * `classic` - Classic
+        * `modern` - Modern
+        * `minimal` - Minimal
+    TokenObtainPair:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - refresh
+    TokenObtainPairRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          writeOnly: true
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - email
+      - password
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+      required:
+      - access
+    TokenRefreshRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - refresh
+    UserRegisterRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+      required:
+      - email
+      - first_name
+      - last_name
+      - password
+    UserRetrieve:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        is_staff:
+          type: boolean
+        is_superuser:
+          type: boolean
+          title: Superuser status
+          description: Designates that this user has all permissions without explicitly
+            assigning them.
+        last_login:
+          type: string
+          format: date-time
+          nullable: true
+        date_joined:
+          type: string
+          format: date-time
+        profile_picture:
+          type: string
+          nullable: true
+          readOnly: true
+        plan:
+          $ref: '#/components/schemas/PlanEnum'
+      required:
+      - email
+      - first_name
+      - last_name
+      - profile_picture
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+      description: Pass both X-Api-Key and X-Api-Secret headers.
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -1,0 +1,241 @@
+>>> GET /api/v1/teammates/ as nobody
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+[]
+
+>>> GET /api/v1/teammates/ as nobody
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+[
+ {
+  "id": 1,
+  "first_name": "Ann",
+  "last_name": "One",
+  "photo": "http://res.cloudinary.com/democloud/image/upload/v1700000000/teammates/a.jpg",
+  "project_roles": [
+   {
+    "id": 1,
+    "name": "Backend"
+   },
+   {
+    "id": 2,
+    "name": "Design"
+   }
+  ],
+  "links": [
+   {
+    "id": 1,
+    "name": "GitHub",
+    "link": "https://github.com/x"
+   },
+   {
+    "id": 2,
+    "name": "None",
+    "link": null
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "first_name": "Ben",
+  "last_name": "Two",
+  "photo": null,
+  "project_roles": [],
+  "links": []
+ }
+]
+
+>>> GET /api/v1/teammates/1/ as nobody
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "id": 1,
+ "first_name": "Ann",
+ "last_name": "One",
+ "photo": "http://res.cloudinary.com/democloud/image/upload/v1700000000/teammates/a.jpg",
+ "story": "A story",
+ "project_roles": [
+  {
+   "id": 1,
+   "name": "Backend"
+  },
+  {
+   "id": 2,
+   "name": "Design"
+  }
+ ],
+ "links": [
+  {
+   "id": 1,
+   "name": "GitHub",
+   "link": "https://github.com/x"
+  },
+  {
+   "id": 2,
+   "name": "None",
+   "link": null
+  }
+ ]
+}
+
+>>> GET /api/v1/teammates/2/ as nobody
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"id":2,"first_name":"Ben","last_name":"Two","photo":null,"story":null,"project_roles":[],"links":[]}
+
+>>> GET /api/v1/teammates/3/ as nobody
+<<< 404
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"No Teammate matches the given query."}
+
+>>> GET /api/v1/teammates/x/ as nobody
+<<< 404
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Not found."}
+
+>>> GET /api/v1/teammates/01/ as nobody
+<<< 200
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{
+ "id": 1,
+ "first_name": "Ann",
+ "last_name": "One",
+ "photo": "http://res.cloudinary.com/democloud/image/upload/v1700000000/teammates/a.jpg",
+ "story": "A story",
+ "project_roles": [
+  {
+   "id": 1,
+   "name": "Backend"
+  },
+  {
+   "id": 2,
+   "name": "Design"
+  }
+ ],
+ "links": [
+  {
+   "id": 1,
+   "name": "GitHub",
+   "link": "https://github.com/x"
+  },
+  {
+   "id": 2,
+   "name": "None",
+   "link": null
+  }
+ ]
+}
+
+>>> POST /api/v1/teammates/ as nobody
+    {}
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> DELETE /api/v1/teammates/1/ as nobody
+<<< 401
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    WWW-Authenticate: Bearer realm="api"
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Authentication credentials were not provided."}
+
+>>> POST /api/v1/teammates/ as owner
+    {}
+<<< 403
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> DELETE /api/v1/teammates/1/ as owner
+<<< 403
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"You do not have permission to perform this action."}
+
+>>> POST /api/v1/teammates/ as admin
+    {}
+<<< 405
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"POST\" not allowed."}
+
+>>> DELETE /api/v1/teammates/1/ as admin
+<<< 405
+    Content-Type: application/json
+    Allow: GET, HEAD, OPTIONS
+    Vary: Accept, origin
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: same-origin
+    Cross-Origin-Opener-Policy: same-origin
+{"detail":"Method \"DELETE\" not allowed."}
+
