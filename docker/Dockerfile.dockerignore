@@ -1,0 +1,10 @@
+# Only what the image is made of; no secrets, no local builds.
+*
+!web
+!server
+**/.env*
+**/.DS_Store
+**/node_modules
+web/dist
+server/internal/web/dist/*
+server/tests
